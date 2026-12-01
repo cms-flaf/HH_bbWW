@@ -705,9 +705,13 @@ def defineJetSelections(df, isData, era="Run3_2023BPix"):
             f"leadfatjet_isValid ? LeadFatJet_{var}[0] : std::decay_t<decltype(LeadFatJet_{var})>::value_type()",
         )
 
+    # H->bb candidate: AK8 pT > 250 GeV (the anaTuples keep AK8 jets from 200 GeV). Between 200 and
+    # 250 GeV the efficiency of the soft-drop mass requirement is 1-2% lower in data than in simulation,
+    # and these jets lie below the pT range of the AK8 H->bb scale factors (300 GeV and above); above
+    # 250 GeV data and simulation agree within a few per mille (HH_bbWW#208).
     df = df.Define(
         "FatBJet_Sel",
-        "SelectedFatJet_particleNetWithMass_HbbvsQCD > 0.92 && SelectedFatJet_msoftdrop > 30",
+        "SelectedFatJet_pt > 250 && SelectedFatJet_particleNetWithMass_HbbvsQCD > 0.92 && SelectedFatJet_msoftdrop > 30",
     )
     df = df.Define("FatBJet_idx", "CreateIndexes(Sum(FatBJet_Sel))")
     df = df.Define(
