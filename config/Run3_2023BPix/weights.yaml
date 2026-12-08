@@ -88,7 +88,7 @@ norm:
     expression: "(boosted ? fatjet_nonres_{scale} : 1.0f) * final_weight"
     name: CMS_bbww_ak8_nonres_{}
     requires: fatjet_nonres
-  # top pT reweighting is in the nominal; Up applies it twice, Down not at all
+  # top pT reweighting is in the nominal; Up and Down both remove it (one-sided)
   TopPt:
     expression: top_pt_unc_{scale} * final_weight
     name: CMS_bbww_top_pt_{}

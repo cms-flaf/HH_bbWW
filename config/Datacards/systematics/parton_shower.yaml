@@ -6,7 +6,7 @@ uncertainties:
     type: shape
   - name: ps_fsr
     type: shape
-  # top pT reweighting (in the nominal; Up = applied twice, Down = not applied), TT only
+  # top pT reweighting (in the nominal; Up = Down = not applied, one-sided), TT only
   - name: CMS_bbww_top_pt
     type: shape
     eras:

@@ -122,17 +122,17 @@ def DefineWeightForHistograms(
                 dfw.df = dfw.df.Define(col, f"{1.0 + sign * nonres_unc}f")
     # Top pT reweighting. Corrections stores the SF only as the Up/Down _rel columns, with a
     # central of 1, and only in the samples of the top_pt correction (TT). The nominal applies
-    # the SF once. The uncertainty is applying it twice (Up) or not at all (Down).
+    # the SF once. Up and Down both remove it (uncorrected weight): a one-sided uncertainty.
     # HasColumn also finds the column in shifted trees, where it comes from the central friend.
     top_pt_col = "weight_base_top_ptUp_rel"
     if process_group != "data" and dfw.df.HasColumn(top_pt_col):
         weights_this_process.add("top_pt")
         if not dfw.df.HasColumn("top_pt_unc_Up"):
-            dfw.df = dfw.df.Define("top_pt_unc_Up", f"float({top_pt_col})")
             dfw.df = dfw.df.Define(
-                "top_pt_unc_Down",
+                "top_pt_unc_Up",
                 f"{top_pt_col} != 0 ? float(1.0 / {top_pt_col}) : 0.f",
             )
+            dfw.df = dfw.df.Define("top_pt_unc_Down", "top_pt_unc_Up")
 
     total_weight_expression = (
         analysis.GetWeight(
