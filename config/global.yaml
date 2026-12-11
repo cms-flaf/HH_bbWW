@@ -158,9 +158,9 @@ corrections: &corrections_default
     apply_jet_horns_fix: true
   btag:
     normCacheProducer: BtagShape
-    stages: [ AnaTuple, HistTuple, AnalysisCache ]
+    # Not at AnaTuple: the jets are selected downstream, where the WP ID branches are defined.
+    stages: [ HistTuple, AnalysisCache ]
     modes:
-      AnaTuple: none # just load to define WP ID branches
       AnalysisCache: shape
       HistTuple: shape_and_norm
     tagger: particleNet
@@ -205,6 +205,12 @@ muIDWP: "Tight"
 muIsoWP: "Loose"
 
 treeName: "Events"
+
+# The jet requirement of the analysis selection (AnaProd/baseline.py selectJets), made downstream on
+# every variation.
+jetSelection:
+  min_n_effective_jets_SL: 3
+  min_n_effective_jets_DL: 2
 
 nPbPerFile: 2_000  # 2fb-1 per split data file
 

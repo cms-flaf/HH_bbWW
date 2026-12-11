@@ -8,9 +8,8 @@ nanoAODVersions:
 corrections:
   <<: *corrections_default
   btag:
-    stages: [ AnaTuple, HistTuple, AnalysisCache ]
+    stages: [ HistTuple, AnalysisCache ]
     modes:
-      AnaTuple: none
       AnalysisCache: none
       HistTuple: none
     tagger: UParTAK4

@@ -10,9 +10,8 @@ corrections:
   # the 2025 EGM electron.json has no RecoBelow20 working point
   ele: { stages: [ HistTuple, AnalysisCache ], reco_sf: false }
   btag:
-    stages: [ AnaTuple, HistTuple, AnalysisCache ]
+    stages: [ HistTuple, AnalysisCache ]
     modes:
-      AnaTuple: none
       AnalysisCache: none
       HistTuple: none
     tagger: UParTAK4

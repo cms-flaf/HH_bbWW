@@ -3,6 +3,7 @@ from FLAF.Common.Utilities import *
 from FLAF.Common.HistHelper import *
 from Corrections.CorrectionsCore import getSystName, central
 from FLAF.Common.Setup import Setup
+import FLAF.Common.triggerSel as Triggers
 
 if __name__ == "__main__":
     sys.path.append(os.environ["ANALYSIS_PATH"])
@@ -37,10 +38,48 @@ def analysis_setup(setup):
     analysis = importlib.import_module(f"{analysis_import}")
 
 
+trigger_class = None
+
+
+def DefineAnalysisSelection(df, setup, isData, corrections):
+    """The selection of the analysis on the variation df describes (computed by the variation
+    interface or read from the anaTuple), with the columns an anaTuple of the selected objects
+    would hold: legType as int, and the counter n<collection> of every selected collection."""
+    import AnaProd.anaTupleDef as anaTupleDef
+
+    global trigger_class
+    global_params = setup.global_params
+    if trigger_class is None:
+        trigger_class = Triggers.Triggers(
+            os.path.join(os.environ["ANALYSIS_PATH"], global_params["triggerFile"])
+        )
+    dfw = DataFrameWrapper(df)
+    anaTupleDef.defineAnalysisSelection(
+        dfw,
+        "",
+        isData,
+        trigger_class,
+        anaTupleDef.lepton_legs,
+        global_params,
+        global_params.get("channels_to_consider", global_params["channelSelection"]),
+        corrections=corrections,
+    )
+    for leg_name in anaTupleDef.lepton_legs:
+        dfw.Redefine(f"{leg_name}_legType", f"static_cast<int>({leg_name}_legType)")
+    for column in dfw.colToSave:
+        collection = column.split("_", 1)[0]
+        if "RVec" in str(dfw.df.GetColumnType(column)) and not dfw.df.HasColumn(
+            f"n{collection}"
+        ):
+            dfw.Define(f"n{collection}", f"static_cast<int>({column}.size())")
+    return dfw.df
+
+
 def GetDfw(df, setup, dataset_name, *, corrections, stage=None):
     global_params = setup.global_params
     isData = dataset_name == "data"
     era = global_params["era"]
+    df = DefineAnalysisSelection(df, setup, isData, corrections)
     dfw = analysis.DataFrameBuilderForHistograms(df, global_params, era)
     new_dfw = analysis.PrepareDfForHistograms(dfw, isData, stage)
     return new_dfw

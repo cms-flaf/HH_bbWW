@@ -436,20 +436,37 @@ class DataFrameBuilderForHistograms(DataFrameBuilderBase):
         ]  # wp should go to global config.
 
 
+def _defineFromStored(df, name, expression):
+    """A column rebuilt from its stored components. The analysis selection
+    (anaTupleDef.defineAnalysisSelection) has defined it already in the same job; rebuilding it
+    from the float components gives the values an anaTuple reader gets."""
+    if df.HasColumn(name):
+        return df.Redefine(name, expression)
+    return df.Define(name, expression)
+
+
 def defineAllP4(df):
-    df = df.Define(f"SelectedFatJet_idx", f"CreateIndexes(SelectedFatJet_pt.size())")
+    df = _defineFromStored(
+        df, "SelectedFatJet_idx", "CreateIndexes(SelectedFatJet_pt.size())"
+    )
     df = df.Define(
         f"SelectedFatJet_p4",
         f"GetP4(SelectedFatJet_pt, SelectedFatJet_eta, SelectedFatJet_phi, SelectedFatJet_mass, SelectedFatJet_idx)",
     )
     for idx in [0, 1]:
-        df = Utilities.defineP4(df, f"lep{idx+1}")
+        lep = f"lep{idx+1}"
+        df = _defineFromStored(
+            df,
+            f"{lep}_p4",
+            f"ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<double>>({lep}_pt,{lep}_eta,{lep}_phi,{lep}_mass)",
+        )
     df = df.Define(
         f"centralJet_p4",
         f"GetP4(centralJet_pt, centralJet_eta, centralJet_phi, centralJet_mass)",
     )
     for met_var in ["PuppiMET"]:
-        df = df.Define(
+        df = _defineFromStored(
+            df,
             f"{met_var}_p4",
             f"ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<double>>({met_var}_pt,0.,{met_var}_phi,0.)",
         )

@@ -393,55 +393,40 @@ def defineLeptonVariables(dfw, leg_name, leg_idx, isData):
                 default="-1",
             )
 
-        # save gen leptons matched to reco leptons
-        # MatchGenLepton returns index of in genLetpons collection if match exists
-        LegVar(
-            f"gen_idx",
-            f"MatchGenLepton({leg_name}_p4, genLeptons, 0.4)",
-            var_type="int",
-            default="-1",
-            append=False,
-        )
-        LegVar(
-            "gen_p4",
-            f"LorentzVectorM(genLeptons.at({leg_name}_gen_idx).visibleP4())",
-            var_cond=f"{leg_name}_gen_idx >= 0",
-            default="LorentzVectorM()",
-            append=False,
-        )
-        LegVar(
-            f"gen_mother_p4",
-            f"(*genLeptons.at({leg_name}_gen_idx).mothers().begin())->p4",
-            var_cond=f"{leg_name}_gen_idx >= 0 && !genLeptons.at({leg_name}_gen_idx).mothers().empty()",
-            default="LorentzVectorM()",
-            append=False,
-        )
+        # The generator lepton matched to the reconstructed lepton at production
+        # (addAllVariables: MatchGenLepton, dR < 0.4, stored per object as <Lep>_genLep04_*).
+        def GenVar(column):
+            return (
+                f"({leg_name}_legType == Leg::e) ? Electron_{column}.at({leg_name}_idx)"
+                f" : Muon_{column}.at({leg_name}_idx)"
+            )
 
         LegVar(
-            f"gen_kind",
-            f"genLeptons.at({leg_name}_gen_idx).kind()",
+            "gen_idx",
+            GenVar("genLep04Idx"),
+            var_type="int",
+            default="-1",
+            append=False,
+        )
+        LegVar(
+            "gen_kind",
+            GenVar("genLep04_kind"),
             var_cond=f"{leg_name}_gen_idx >= 0",
             var_type="int",
             default="-1",
         )
         LegVar(
-            f"gen_motherPdgId",
-            f"(*genLeptons.at({leg_name}_gen_idx).mothers().begin())->pdgId",
-            var_cond=f"{leg_name}_gen_idx >= 0 && !genLeptons.at({leg_name}_gen_idx).mothers().empty()",
+            "gen_motherPdgId",
+            GenVar("genLep04_motherPdgId"),
+            var_cond=f"{leg_name}_gen_idx >= 0",
             var_type="int",
             default="0",
         )
         for var in PtEtaPhiM:
             LegVar(
-                f"gen_mother_{var}",
-                f"{leg_name}_gen_mother_p4.{var}()",
-                var_type="float",
+                f"gen_mother_{var}", GenVar(f"genLep04_mother_{var}"), var_type="float"
             )
-            LegVar(
-                f"gen_{var}",
-                f"{leg_name}_gen_p4.{var}()",
-                var_type="float",
-            )
+            LegVar(f"gen_{var}", GenVar(f"genLep04_{var}"), var_type="float")
 
 
 def defineExtraLeptonVariables(dfw):
