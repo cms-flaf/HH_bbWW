@@ -9,7 +9,8 @@ singleIsoMu:
     - offline_obj:
         cut: "{obj}_legType == Leg::mu && {obj}_pt > 26"
       online_obj:
-        cut: TrigObj_id == 13 && (TrigObj_filterBits&8)!=0
+        collection: TrigObjMu
+        cut: TrigObjMu_SingleMu
       doMatching: True
       jsonTRGcorrection_key: {
         "2022_Summer22": "NUM_IsoMu24_DEN_CutBasedIdTight_and_PFIsoTight",
@@ -27,7 +28,8 @@ singleIsoMuHT:
     - offline_obj:
         cut: "{obj}_legType == Leg::mu && {obj}_pt > 17"
       online_obj:
-        cut: TrigObj_id == 13 && (TrigObj_filterBits&32)!=0
+        collection: TrigObjMu
+        cut: TrigObjMu_MuEle
       doMatching: False
 
 
@@ -42,7 +44,8 @@ singleIsoEleHT:
     - offline_obj:
         cut: "{obj}_legType == Leg::e && {obj}_pt > 17"
       online_obj:
-        cut: TrigObj_id == 11 && (TrigObj_filterBits&32)!=0
+        collection: TrigObjEle
+        cut: TrigObjEle_EleMu
       doMatching: False
 
 
@@ -57,7 +60,8 @@ singleEleWpTight:
     - offline_obj:
         cut: "{obj}_legType == Leg::e && {obj}_pt > 32"
       online_obj:
-        cut: TrigObj_id == 11 && (TrigObj_filterBits&2)!=0
+        collection: TrigObjEle
+        cut: TrigObjEle_WPTight
       doMatching: True
       jsonTRGcorrection_key: {
         "2022_Summer22": "Electron-HLT-SF",
@@ -74,12 +78,14 @@ diElec:
     - offline_obj:
         cut: "{obj}_legType == Leg::e && {obj}_pt > 25"
       online_obj:
-        cut: TrigObj_id == 11 &&  (TrigObj_filterBits&16)!=0
+        collection: TrigObjEle
+        cut: TrigObjEle_DiEle
       doMatching: False
     - offline_obj:
         cut: "{obj}_legType == Leg::e && {obj}_pt > 14"
       online_obj:
-        cut: TrigObj_id == 11 && (TrigObj_filterBits&32)!=0
+        collection: TrigObjEle
+        cut: TrigObjEle_EleMu
       doMatching: False
 
 diMuon:
@@ -92,7 +98,8 @@ diMuon:
     - offline_obj:
         cut: "{obj}_legType == Leg::mu && {obj}_pt > 19"
       online_obj:
-        cut: TrigObj_id == 13 && (TrigObj_filterBits&16)!=0
+        collection: TrigObjMu
+        cut: TrigObjMu_DiMu
       doMatching: False
 
 EMu:
@@ -106,12 +113,14 @@ EMu:
     - offline_obj:
         cut: "{obj}_legType == Leg::mu && {obj}_pt > 10"
       online_obj:
-        cut: TrigObj_id == 13 && (TrigObj_filterBits&32)!=0
+        collection: TrigObjMu
+        cut: TrigObjMu_MuEle
       doMatching: False
     - offline_obj:
         cut: "{obj}_legType == Leg::e && {obj}_pt > 25"
       online_obj:
-        cut: TrigObj_id==11 && (TrigObj_filterBits&64)!=0
+        collection: TrigObjEle
+        cut: TrigObjEle_EleTau
       doMatching: False
 MuE:
   channels:
@@ -124,12 +133,14 @@ MuE:
     - offline_obj:
         cut: "{obj}_legType == Leg::mu && {obj}_pt > 25"
       online_obj:
-        cut: TrigObj_id == 13 & (TrigObj_filterBits&32)!=0
+        collection: TrigObjMu
+        cut: TrigObjMu_MuEle
       doMatching: False
     - offline_obj:
         cut: "{obj}_legType == Leg::e && {obj}_pt > 14"
       online_obj:
-        cut: TrigObj_id==11 && (TrigObj_filterBits&64)!=0
+        collection: TrigObjEle
+        cut: TrigObjEle_EleTau
       doMatching: False
 
 # QuadPFJet:
@@ -143,23 +154,27 @@ MuE:
 #         type: Jet
 #         cut:  v_ops::pt(Jet_p4) > 75
 #       online_obj:
-#         cut: TrigObj_id == 1 && (TrigObj_filterBits&8388608)!=0
+#         collection: TrigObjJet
+#         cut: TrigObjJet_SinglePFJetTightIDPt70
 #       doMatching: False
 #     - offline_obj:
 #         type: Jet
 #         cut:  v_ops::pt(Jet_p4) > 55
 #       online_obj:
-#         cut: TrigObj_id == 1 && (TrigObj_filterBits&2097152)!=0
+#         collection: TrigObjJet
+#         cut: TrigObjJet_DoublePFJetTightIDPt50
 #       doMatching: False
 #     - offline_obj:
 #         type: Jet
 #         cut:  v_ops::pt(Jet_p4) > 45
 #       online_obj:
-#         cut: TrigObj_id == 1 && (TrigObj_filterBits&256)!=0
+#         collection: TrigObjJet
+#         cut: TrigObjJet_TriplePFJetTightIDPt40
 #       doMatching: False
 #     - offline_obj:
 #         type: Jet
 #         cut:  v_ops::pt(Jet_p4) > 40
 #       online_obj:
-#         cut: TrigObj_id == 1 && (TrigObj_filterBits&16)!=0
+#         collection: TrigObjJet
+#         cut: TrigObjJet_QuadPFJetTightIDPt35
 #       doMatching: False
