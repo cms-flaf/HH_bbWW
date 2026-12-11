@@ -1,5 +1,3 @@
-import os
-
 import AnaProd.baseline as AnaBaseline
 import FLAF.Common.BaselineSelection as CommonBaseline
 import FLAF.Common.KinematicVariations as KinematicVariations
@@ -9,7 +7,6 @@ from FLAF.Common.AnaTupleSelection import (
     selection_cuts,
 )
 from FLAF.Common.Setup import anaTupleParam
-from FLAF.Common.Utilities import DeclareHeader
 
 loadTF = False
 loadHHBtag = False
@@ -232,6 +229,10 @@ MCObservables = [
 
 PtEtaPhiM = ["pt", "eta", "phi", "mass"]
 
+# Generator collections the anaTuple keeps whole (every branch of the input): all generator
+# matching is made downstream (FLAF DefineGenObjects, the leg match in defineLeptonVariables).
+StoredGenCollections = ["GenPart", "GenJet", "GenJetAK8", "SubGenJetAK8"]
+
 # NanoAOD branches the anaTuple keeps, by collection: every branch the analysis reads downstream
 # (Analysis/, AnaProd/baseline.py), besides the inputs of the kinematic corrections, which
 # Corrections.kinematicInputBranches adds. A variable that NanoAOD has for both electrons and
@@ -278,8 +279,6 @@ StoredBranches = {
         "pt", "eta", "phi", "mass", "btagDeepB", "hadronFlavour", "nBHadrons", "nCHadrons",
         "rawFactor",
     ],
-    "GenJet": ["pt", "eta", "phi", "mass", "hadronFlavour", "partonFlavour"],
-    "GenJetAK8": ["pt", "eta", "phi", "mass"],
     "PuppiMET": ["pt", "phi", "sumEt"],
     "MET": ["pt", "phi"],
     "PFMET": ["pt", "phi"],
@@ -394,40 +393,55 @@ def defineLeptonVariables(dfw, leg_name, leg_idx, isData):
                 default="-1",
             )
 
-        # The generator lepton matched to the reconstructed lepton at production
-        # (addAllVariables: MatchGenLepton, dR < 0.4, stored per object as <Lep>_genLep04_*).
-        def GenVar(column):
-            return (
-                f"({leg_name}_legType == Leg::e) ? Electron_{column}.at({leg_name}_idx)"
-                f" : Muon_{column}.at({leg_name}_idx)"
-            )
-
+        # save gen leptons matched to reco leptons
+        # MatchGenLepton returns index of in genLetpons collection if match exists
         LegVar(
-            "gen_idx",
-            GenVar("genLep04Idx"),
+            f"gen_idx",
+            f"MatchGenLepton({leg_name}_p4, genLeptons, 0.4)",
             var_type="int",
             default="-1",
             append=False,
         )
         LegVar(
-            "gen_kind",
-            GenVar("genLep04_kind"),
+            "gen_p4",
+            f"LorentzVectorM(genLeptons.at({leg_name}_gen_idx).visibleP4())",
+            var_cond=f"{leg_name}_gen_idx >= 0",
+            default="LorentzVectorM()",
+            append=False,
+        )
+        LegVar(
+            f"gen_mother_p4",
+            f"(*genLeptons.at({leg_name}_gen_idx).mothers().begin())->p4",
+            var_cond=f"{leg_name}_gen_idx >= 0 && !genLeptons.at({leg_name}_gen_idx).mothers().empty()",
+            default="LorentzVectorM()",
+            append=False,
+        )
+
+        LegVar(
+            f"gen_kind",
+            f"genLeptons.at({leg_name}_gen_idx).kind()",
             var_cond=f"{leg_name}_gen_idx >= 0",
             var_type="int",
             default="-1",
         )
         LegVar(
-            "gen_motherPdgId",
-            GenVar("genLep04_motherPdgId"),
-            var_cond=f"{leg_name}_gen_idx >= 0",
+            f"gen_motherPdgId",
+            f"(*genLeptons.at({leg_name}_gen_idx).mothers().begin())->pdgId",
+            var_cond=f"{leg_name}_gen_idx >= 0 && !genLeptons.at({leg_name}_gen_idx).mothers().empty()",
             var_type="int",
             default="0",
         )
         for var in PtEtaPhiM:
             LegVar(
-                f"gen_mother_{var}", GenVar(f"genLep04_mother_{var}"), var_type="float"
+                f"gen_mother_{var}",
+                f"{leg_name}_gen_mother_p4.{var}()",
+                var_type="float",
             )
-            LegVar(f"gen_{var}", GenVar(f"genLep04_{var}"), var_type="float")
+            LegVar(
+                f"gen_{var}",
+                f"{leg_name}_gen_p4.{var}()",
+                var_type="float",
+            )
 
 
 def defineExtraLeptonVariables(dfw):
@@ -802,26 +816,15 @@ def addAllVariables(
     for column in required:
         stored += [a for a in column.split("|") if dfw.df.HasColumn(a)]
     if not isData:
-        DeclareHeader(os.path.join(os.environ["ANALYSIS_PATH"], "include", "GenMatch.h"))
-        for lep in ["Electron", "Muon"]:
-            gen_idx = f"{lep}_genLep04Idx"
-            dfw.DefineAndAppend(gen_idx, f"MatchGenLepton({lep}_p4_nano, genLeptons, 0.4)")
-            dfw.DefineAndAppend(
-                f"{lep}_genLep04_kind", f"hh_bbww::gen_match::Kind({gen_idx}, genLeptons)"
-            )
-            dfw.DefineAndAppend(
-                f"{lep}_genLep04_motherPdgId",
-                f"hh_bbww::gen_match::MotherPdgId({gen_idx}, genLeptons)",
-            )
-            for component, var in enumerate(PtEtaPhiM):
-                for mother, prefix in [(False, ""), (True, "mother_")]:
-                    dfw.DefineAndAppend(
-                        f"{lep}_genLep04_{prefix}{var}",
-                        f"hh_bbww::gen_match::P4Component({gen_idx}, genLeptons,"
-                        f" {'true' if mother else 'false'}, {component})",
-                    )
-        for lep in ["Electron", "Muon", "Tau"]:
-            stored += [f"{lep}_genMatchIdx", f"{lep}_genMatch"]
+        defined = {str(c) for c in dfw.df.GetDefinedColumnNames()}
+        input_columns = sorted(
+            str(c) for c in dfw.df.GetColumnNames() if str(c) not in defined
+        )
+        stored += [
+            c
+            for c in input_columns
+            if any(c.startswith(f"{coll}_") for coll in StoredGenCollections)
+        ]
     for column in stored:
         if column not in dfw.colToSave:
             dfw.colToSave.append(column)
