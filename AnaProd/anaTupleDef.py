@@ -234,7 +234,8 @@ PtEtaPhiM = ["pt", "eta", "phi", "mass"]
 
 # NanoAOD branches the anaTuple keeps, by collection: every branch the analysis reads downstream
 # (Analysis/, AnaProd/baseline.py), besides the inputs of the kinematic corrections, which
-# Corrections.kinematicInputBranches adds. A branch the input does not have (data, another NanoAOD
+# Corrections.kinematicInputBranches adds. A variable that NanoAOD has for both electrons and
+# muons is kept for both. A branch the input does not have (data, another NanoAOD
 # version) is not stored; the analysis code reading it fails downstream. A new variable on a
 # NanoAOD branch not listed here needs new anaTuples.
 StoredBranches = {
@@ -247,7 +248,7 @@ StoredBranches = {
         "pt", "eta", "phi", "mass", "charge", "highPtId", "isPFcand", "jetIdx", "looseId",
         "mediumId", "mediumPromptId", "miniIsoId", "miniPFRelIso_all", "mvaMuID_WP",
         "nTrackerLayers", "pfIsoId", "pfRelIso03_all", "pfRelIso04_all", "tightId", "tkRelIso",
-        "bsConstrainedPt",
+        "bsConstrainedPt", "dxy", "dz", "sip3d",
     ],
     "Tau": [
         "pt", "eta", "phi", "mass", "decayMode", "dz", "idDeepTau2018v2p5VSe",
