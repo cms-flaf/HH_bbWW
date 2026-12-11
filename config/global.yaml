@@ -87,6 +87,17 @@ anaTuple:
     - "^genTop_"
   trigger_objects:
     types: [ Ele, Mu ]
+  # Pruned GenPart (all generator matching and generator information is computed downstream from
+  # it): every tau descendant, each charged lepton with its mother, and for tops, W, Z, H and X the
+  # first copy with its mother and the last copy with its decay products. On 2022 TT and HH->bbWW
+  # signal samples it gives the same generator leptons, TT decay and signal chain as the full
+  # collection, with 25 instead of 51 particles per event.
+  gen_particles:
+    - "drop *"
+    - "keep++ abs(GenPart_pdgId) == 15"
+    - "+keep abs(GenPart_pdgId) == 11 || abs(GenPart_pdgId) == 13 || abs(GenPart_pdgId) == 15"
+    - "+keep (abs(GenPart_pdgId) == 6 || abs(GenPart_pdgId) == 23 || abs(GenPart_pdgId) == 24 || abs(GenPart_pdgId) == 25 || abs(GenPart_pdgId) == 35 || abs(GenPart_pdgId) == 39) && GenPart_isFirstCopy"
+    - "keep+ (abs(GenPart_pdgId) == 6 || abs(GenPart_pdgId) == 23 || abs(GenPart_pdgId) == 24 || abs(GenPart_pdgId) == 25 || abs(GenPart_pdgId) == 35 || abs(GenPart_pdgId) == 39) && GenPart_isLastCopy"
   # Preselection independent of every kinematic correction: lepton counts with a loose ID (an ID
   # flag does not change with a kinematic variation, and every lepton the analysis selects passes
   # it), jet counts, and the HLT bits of the active triggers. All further selection is in the

@@ -244,16 +244,17 @@ StoredBranches = {
         "pt", "eta", "phi", "mass", "charge", "deltaEtaSC", "superclusterEta", "dxy", "dz",
         "jetIdx", "miniPFRelIso_all", "mvaIso", "mvaIso_WP80", "mvaIso_WP90", "mvaNoIso",
         "mvaNoIso_WP80", "mvaNoIso_WP90", "pfRelIso03_all", "r9", "sip3d", "isPFcand",
+        "genPartIdx",
     ],
     "Muon": [
         "pt", "eta", "phi", "mass", "charge", "highPtId", "isPFcand", "jetIdx", "looseId",
         "mediumId", "mediumPromptId", "miniIsoId", "miniPFRelIso_all", "mvaMuID_WP",
         "nTrackerLayers", "pfIsoId", "pfRelIso03_all", "pfRelIso04_all", "tightId", "tkRelIso",
-        "bsConstrainedPt", "dxy", "dz", "sip3d",
+        "bsConstrainedPt", "dxy", "dz", "sip3d", "genPartIdx",
     ],
     "Tau": [
         "pt", "eta", "phi", "mass", "decayMode", "dz", "idDeepTau2018v2p5VSe",
-        "idDeepTau2018v2p5VSjet", "idDeepTau2018v2p5VSmu",
+        "idDeepTau2018v2p5VSjet", "idDeepTau2018v2p5VSmu", "genPartIdx",
     ],
     "Jet": [
         "pt", "eta", "phi", "mass", "PNetRegPtRawCorr", "PNetRegPtRawCorrNeutrino",
@@ -650,10 +651,9 @@ def defineSignalVariables(dfw):
 def defineGenVariables(dfw, dataset_cfg):
     """Gen-level variables, defined before the event selection.
 
-    The MC observables and the information the process declares with `genInfo`.
-    TT: the scalar TTInfo_nLeptonicW, and a genTop collection ordered {top, anti-top} with the
-    last-copy top, its b quark and its W's charged lepton (pt/eta/phi/mass, no b mass), plus
-    the lepton's GenLepton::Kind (-1 if hadronic).
+    The MC observables are stored. The information the process declares with `genInfo` is
+    computed from GenPart by the analysis stages (defineTTVariables); here it is defined in memory
+    only, for the weights of this stage.
     """
     for var in MCObservables:
         if isinstance(var, tuple):
@@ -670,52 +670,61 @@ def defineGenVariables(dfw, dataset_cfg):
             "is not implemented in anaTupleDef."
         )
     if "TT" in gen_info:
-        import os
+        # In memory only, for the top-pt weight of this stage; the analysis stages compute them
+        # from the stored GenPart (defineTTVariables).
+        defineTTVariables(dfw)
 
-        from FLAF.Common.Utilities import DeclareHeader
 
-        flaf_dir = os.path.dirname(
-            os.path.dirname(os.path.abspath(CommonBaseline.__file__))
-        )
-        DeclareHeader(os.path.join(flaf_dir, "include", "GenProcess", "TT.h"))
+def defineTTVariables(dfw):
+    """TT: the scalar TTInfo_nLeptonicW, and a genTop collection ordered {top, anti-top} with the
+    last-copy top, its b quark and its W's charged lepton (pt/eta/phi/mass, no b mass), plus the
+    lepton's GenLepton::Kind (-1 if hadronic). Needs genLeptons."""
+    import os
+
+    from FLAF.Common.Utilities import DeclareHeader
+
+    flaf_dir = os.path.dirname(
+        os.path.dirname(os.path.abspath(CommonBaseline.__file__))
+    )
+    DeclareHeader(os.path.join(flaf_dir, "include", "GenProcess", "TT.h"))
+    dfw.Define(
+        "TTInfo",
+        "gen_process::tt::identify(GenPart_pdgId, GenPart_statusFlags,"
+        " GenPart_genPartIdxMother, GenPart_pt, GenPart_eta, GenPart_phi,"
+        " GenPart_mass)",
+    )
+    # What the TT stitcher selects on (FLAF/Processors/MCStitchingTT.py). It runs again at
+    # AnaTupleMerge, where GenPart is gone, and reads this count back from the anaTuple; it
+    # has no other way to get it there, so a missing branch fails the merge.
+    dfw.Define("TTInfo_nLeptonicW", "TTInfo.nLeptonicW()")
+    for slot in [0, 1]:
         dfw.Define(
-            "TTInfo",
-            "gen_process::tt::identify(GenPart_pdgId, GenPart_statusFlags,"
-            " GenPart_genPartIdxMother, GenPart_pt, GenPart_eta, GenPart_phi,"
-            " GenPart_mass)",
+            f"genTop_lep{slot}_p4",
+            "reco_tau::gen_truth::lastCopyP4ByGenPartIndex(genLeptons,"
+            f" TTInfo.lep_index[{slot}])",
         )
-        # What the TT stitcher selects on (FLAF/Processors/MCStitchingTT.py). It runs again at
-        # AnaTupleMerge, where GenPart is gone, and reads this count back from the anaTuple; it
-        # has no other way to get it there, so a missing branch fails the merge.
-        dfw.DefineAndAppend("TTInfo_nLeptonicW", "TTInfo.nLeptonicW()")
-        for slot in [0, 1]:
+    # The per-top arrays must not share the TTInfo_ prefix with the scalar count:
+    # FuseAnaTuples stores all columns of one prefix as one collection.
+    p4s = {
+        "genTop": ("TTInfo.top_p4[0]", "TTInfo.top_p4[1]"),
+        "genTop_b": ("TTInfo.b_p4[0]", "TTInfo.b_p4[1]"),
+        "genTop_lep": ("genTop_lep0_p4", "genTop_lep1_p4"),
+    }
+    for prefix, (from_top, from_antitop) in p4s.items():
+        for var in PtEtaPhiM:
+            if prefix == "genTop_b" and var == "mass":
+                continue  # always zero in NanoAOD
             dfw.Define(
-                f"genTop_lep{slot}_p4",
-                "reco_tau::gen_truth::lastCopyP4ByGenPartIndex(genLeptons,"
-                f" TTInfo.lep_index[{slot}])",
+                f"{prefix}_{var}",
+                f"ROOT::VecOps::RVec<float>{{static_cast<float>({from_top}.{var}()),"
+                f" static_cast<float>({from_antitop}.{var}())}}",
             )
-        # The per-top arrays must not share the TTInfo_ prefix with the scalar count:
-        # FuseAnaTuples stores all columns of one prefix as one collection.
-        p4s = {
-            "genTop": ("TTInfo.top_p4[0]", "TTInfo.top_p4[1]"),
-            "genTop_b": ("TTInfo.b_p4[0]", "TTInfo.b_p4[1]"),
-            "genTop_lep": ("genTop_lep0_p4", "genTop_lep1_p4"),
-        }
-        for prefix, (from_top, from_antitop) in p4s.items():
-            for var in PtEtaPhiM:
-                if prefix == "genTop_b" and var == "mass":
-                    continue  # always zero in NanoAOD
-                dfw.DefineAndAppend(
-                    f"{prefix}_{var}",
-                    f"ROOT::VecOps::RVec<float>{{static_cast<float>({from_top}.{var}()),"
-                    f" static_cast<float>({from_antitop}.{var}())}}",
-                )
-        dfw.DefineAndAppend(
-            "genTop_lep_gen_kind",
-            "ROOT::VecOps::RVec<int>{"
-            "reco_tau::gen_truth::kindByGenPartIndex(genLeptons, TTInfo.lep_index[0]),"
-            " reco_tau::gen_truth::kindByGenPartIndex(genLeptons, TTInfo.lep_index[1])}",
-        )
+    dfw.Define(
+        "genTop_lep_gen_kind",
+        "ROOT::VecOps::RVec<int>{"
+        "reco_tau::gen_truth::kindByGenPartIndex(genLeptons, TTInfo.lep_index[0]),"
+        " reco_tau::gen_truth::kindByGenPartIndex(genLeptons, TTInfo.lep_index[1])}",
+    )
 
 
 # The signal entries of the physics models, by whether their decay has an H->VV, which
@@ -740,18 +749,23 @@ has_gen_hvv = None
 current_dataset = None
 
 
+def hasGenHVV(setup, dataset_name):
+    """Whether the dataset is a signal whose decay has an H->VV (defineSignalVariables)."""
+    original = setup.original_process(setup.datasets[dataset_name]["process_name"])
+    if setup.phys_model.listed_process_type(original) != "signals":
+        return False
+    if original not in signals_with_hvv | signals_without_hvv:
+        raise RuntimeError(
+            f"Signal '{original}' of dataset '{dataset_name}' is in neither"
+            " signals_with_hvv nor signals_without_hvv."
+        )
+    return original in signals_with_hvv
+
+
 def Initialize(setup, dataset_name):
     global has_gen_hvv, current_dataset
     current_dataset = dataset_name
-    original = setup.original_process(setup.datasets[dataset_name]["process_name"])
-    has_gen_hvv = False
-    if setup.phys_model.listed_process_type(original) == "signals":
-        if original not in signals_with_hvv | signals_without_hvv:
-            raise RuntimeError(
-                f"Signal '{original}' of dataset '{dataset_name}' is in neither"
-                " signals_with_hvv nor signals_without_hvv."
-            )
-        has_gen_hvv = original in signals_with_hvv
+    has_gen_hvv = hasGenHVV(setup, dataset_name)
 
 
 def addAllVariables(
@@ -828,9 +842,6 @@ def addAllVariables(
     for column in stored:
         if column not in dfw.colToSave:
             dfw.colToSave.append(column)
-
-    if has_gen_hvv:
-        defineSignalVariables(dfw)
 
 
 def defineAnalysisSelection(

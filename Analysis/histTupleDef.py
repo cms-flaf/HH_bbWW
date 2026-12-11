@@ -59,6 +59,13 @@ def DefineAnalysisSelection(df, setup, dataset_name, isData, corrections):
     mass = -1 if isData else setup.datasets[dataset_name].get("mass", -1)
     df = CommonBaseline.DefineGenObjects(df, isData=isData, isHH=mass > 0)
     dfw = DataFrameWrapper(df)
+    if not isData:
+        # Generator information of the process, from the stored GenPart.
+        dataset_cfg = setup.datasets[dataset_name]
+        if "TT" in dataset_cfg.get("process_cfg", {}).get("genInfo", []):
+            anaTupleDef.defineTTVariables(dfw)
+        if anaTupleDef.hasGenHVV(setup, dataset_name):
+            anaTupleDef.defineSignalVariables(dfw)
     anaTupleDef.defineAnalysisSelection(
         dfw,
         "",
