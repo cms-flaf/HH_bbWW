@@ -1613,7 +1613,7 @@ histTuple_flavors:
     regions: [ SR_SL, CR_SL_TT, CR_SL_ST, CR_SL_WJets, CR_SL_DY, CR_SL_H, CR_SL_VV, SR_SL_Fakeable ]
     sub_regions:
       - name: HMESub
-        cuts: config/sub_regions/hme_SL_v2610.yaml
+        cuts: config/sub_regions/hme_SL_v2610_v2.yaml
         regions: [ SR_SL, CR_SL_TT, CR_SL_ST, CR_SL_WJets, CR_SL_DY, CR_SL_H, CR_SL_VV, SR_SL_Fakeable ]
         points: all
         channels: [ e, mu ]
@@ -1621,7 +1621,7 @@ histTuple_flavors:
       # Up to two sidebands per side, each ending at the nearest bin edge >= 50 GeV beyond the
       # previous one; a side keeps those within [240, 2000] GeV, 240 GeV being the DeepHME turn-on.
       - name: HMESB
-        cuts: config/sub_regions/hme_SL_v2610.yaml
+        cuts: config/sub_regions/hme_SL_v2610_v2.yaml
         regions: [ SR_SL, SR_SL_Fakeable ]
         points: all
         channels: [ e, mu ]
