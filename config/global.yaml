@@ -1,4 +1,3 @@
-anaTupleDef: AnaProd/anaTupleDef.py
 histTupleDef: Analysis/histTupleDef.py
 analysis_import: Analysis.hh_bbww
 analysis_cache_import: Analysis.tasks:AnalysisCacheTask:AnalysisCacheMergeTask
@@ -57,40 +56,63 @@ runTokenServer:
   host: cms-flaf.cern.ch
   port: 5007
 
-nEventsPerFile:
-  data: 1000000
-  signals: 100000
-  backgrounds: 100000
+anaTuple:
+  definition: AnaProd/anaTupleDef.py
+  events_per_file:
+    data: 1000000
+    signals: 100000
+    backgrounds: 100000
+  # The merged anaTuple keeps weight_base and weight_base_*_rel, which the histogram stage
+  # reads, plus weight_xs, weight_gen and weight_lumi. Each shape producer's members are only
+  # an input to building weight_base, so they are dropped here, named one by one: a new shape
+  # producer has to be added to this list, it is not swept up by a pattern.
+  merge_drop_columns:
+    - "^weight_pu_"
+    - "^weight_ps_"
+    - "^weight_top_pt_"
+    - "^weight_pdf_"
+    - "^weight_qcd_scale_"
+  # Columns no kinematic variation changes, stored in the central tree only when variation trees
+  # are stored (kinematic_variations.store). Generator- and event-level quantities only.
+  shift_invariant_columns:
+    - "^(run|luminosityBlock|event)$"
+    - "^(period|isData|X_mass|X_spin)$"
+    - "^weight_(gen|lumi|xs|xs_ds)$"
+    - "^weight_(pu|ps|pdf|qcd_scale|top_pt)_"
+    - "^Pileup_nTrueInt$"
+    - "^LHE_"
+    - "^LHEPart_"
+    - "^gen(HVV|Hbb|V[12]|V[12]prod[12]|b[12])_"
+    - "^TTInfo_"
+    - "^genTop_"
+  trigger_objects:
+    types: [ Ele, Mu ]
+  # Preselection independent of every kinematic correction: lepton counts with a loose ID (an ID
+  # flag does not change with a kinematic variation, and every lepton the analysis selects passes
+  # it), jet counts, and the HLT bits of the active triggers. All further selection is in the
+  # analysis code. Signals are not preselected (cut-flow studies).
+  selection:
+    loose_id:
+      Electron: "Electron_mvaIso >= -0.9"
+      Muon: "Muon_looseId"
+    cuts:
+      # Every category needs two AK4 b-jet candidates; single-lepton events also two W jets or
+      # a fat W jet (Analysis/hh_bbww.py).
+      object_counts: >-
+        (nElectronLoose + nMuonLoose >= 1 && nJet >= 2 && nJet + 2 * nFatJet >= 4)
+        || (nElectronLoose + nMuonLoose >= 2 && nJet >= 2)
+      active_triggers: true
+    apply:
+      - match: { process_group: signals }
+        cuts: [ ]
+      - match: { process_group: [ data, backgrounds ] }
+        cuts: [ object_counts, active_triggers ]
 
-# The merged anaTuple keeps weight_base and weight_base_*_rel, which the histogram stage
-# reads, plus weight_xs, weight_gen and weight_lumi. Each shape producer's members are only
-# an input to building weight_base, so they are dropped here, named one by one: a new shape
-# producer has to be added to this list, it is not swept up by a pattern.
-anaTupleMerge_drop_columns:
-  - "^weight_pu_"
-  - "^weight_ps_"
-  - "^weight_top_pt_"
-  - "^weight_pdf_"
-  - "^weight_qcd_scale_"
-
-# Columns no systematic shift changes. They are stored in the central tree only, and an event
-# selected only by a shift gets them from that shift, so its shifted-tree weight_base is its
-# real weight (FuseAnaTuples checks that every variation selecting an event agrees). Generator-
-# and event-level quantities only: generator information attached to a reconstructed object
-# (lepN_gen_*, centralJet_matchedGenJet_*, *_hadronFlavour) follows the selected object and
-# changes with the shift. HLT_* stays out: Analysis/hh_bbww.py defines every trigger column that
-# GetColumnNames() does not list, and a column taken from the central tree is not listed there.
-anaTuple_shift_invariant_columns:
-  - "^(run|luminosityBlock|event)$"
-  - "^(period|isData|X_mass|X_spin)$"
-  - "^weight_(gen|lumi|xs|xs_ds)$"
-  - "^weight_(pu|ps|pdf|qcd_scale|top_pt)_"
-  - "^Pileup_nTrueInt$"
-  - "^LHE_"
-  - "^LHEPart_"
-  - "^gen(HVV|Hbb|V[12]|V[12]prod[12]|b[12])_"
-  - "^TTInfo_"
-  - "^genTop_"
+# Every shape source is computed at AnalysisCache and HistTuple from the central tree, with the
+# standard variation interface: the anaTuple stores the central tree only.
+kinematic_variations:
+  compute: [ Central, JER, JES_Total, EleES, EleSmear, ScaRe ]
+  store: consumed
 
 # Anchored: Run3_2024 and later inherit this block with `<<: *corrections_default` and override
 # only the entries that differ there (btag, dy_hhbbtautau), so a correction added here reaches
@@ -183,10 +205,6 @@ muIDWP: "Tight"
 muIsoWP: "Loose"
 
 treeName: "Events"
-
-anaTupleSelection:
-  min_n_effective_jets_SL: 3
-  min_n_effective_jets_DL: 2
 
 nPbPerFile: 2_000  # 2fb-1 per split data file
 
