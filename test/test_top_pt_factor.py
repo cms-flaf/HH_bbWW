@@ -103,10 +103,12 @@ class TopPtFactorTest(unittest.TestCase):
         write_tree(self.file_name, "Events", central, "RECREATE", True)
         write_tree(self.file_name, "Events__JES_Total__Up", shifted, "UPDATE", False)
 
-    def central_df(self, selection="true"):
+    def central_df(self, selection="true", valid_only=True):
         f = ROOT.TFile.Open(self.file_name)
         self.files.append(f)
-        df = ROOT.RDataFrame(f.Get("Events")).Filter("valid").Filter(selection)
+        df = ROOT.RDataFrame(f.Get("Events")).Filter(selection)
+        if valid_only:
+            df = df.Filter("valid")
         return histTupleDef.DefineTopPtFactor(
             df, self.global_params, TOP_PT_COL, is_central_tree=True
         )
@@ -143,6 +145,21 @@ class TopPtFactorTest(unittest.TestCase):
                 self.assertEqual(factor, rel)
             else:
                 self.assertEqual(rel, 0.0)
+                self.assertAlmostEqual(factor, top_pt_sf(pt) * NORM, places=6)
+
+    def test_placeholder_rows_in_the_central_tree(self):
+        # The AnalysisCache stage reads the central tree without the valid filter, so its
+        # placeholder rows (stored column 0) are in the event loop. They must not enter K.
+        self.make_file([NORM] * len(EVENTS))
+        central = self.central_df(valid_only=False)
+        factors = list(central.Take["float"]("top_pt_factor").GetValue())
+        stored = list(central.Take["float"](TOP_PT_COL).GetValue())
+        self.assertEqual(factors, stored)  # the central tree keeps the stored column
+        df = self.shifted_df()
+        factors = list(df.Take["float"]("top_pt_factor").GetValue())
+        shift_selected = [e for e in EVENTS if e[2]]
+        for (pt, central_valid, _), factor in zip(shift_selected, factors):
+            if not central_valid:
                 self.assertAlmostEqual(factor, top_pt_sf(pt) * NORM, places=6)
 
     def test_normalisation_must_be_one_constant(self):

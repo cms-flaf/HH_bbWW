@@ -65,8 +65,9 @@ def DefineTopPtFactor(df, global_params, top_pt_col, *, is_central_tree):
     friend. For an event that only the shift selects, the central row is a placeholder and
     the column is 0 there (cms-flaf/HH_bbWW#270). Such rows get SF(genTop_pt) * K instead,
     with the SF from the top_pt producer of Corrections (configured as in
-    corrections.top_pt) and K measured on the central tree of the same file, whose rows are
-    all valid. K is one constant per dataset, which is checked.
+    corrections.top_pt) and K measured on the central tree of the same file, over its rows
+    with a stored value (the AnalysisCache stage also sees the placeholder rows there, which
+    hold 0). K is one constant per dataset, which is checked.
 
     The central tree uses the stored column as it is and books the measurement of K. The
     shifted trees are defined after the central snapshot has run, so K is known by then.
@@ -100,7 +101,13 @@ def DefineTopPtFactor(df, global_params, top_pt_col, *, is_central_tree):
         df = df.Define(sf, f"static_cast<float>({producer._reweight_expr()})")
     if is_central_tree:
         top_pt_norm_stats = (
-            df.Filter(f"{sf} > 0", "top pT SF > 0, for the top pT normalisation")
+            # Only rows with a stored value: placeholder rows (stored 0, #270) are in the
+            # central event loop of the AnalysisCache stage, which reads the central tree
+            # without the valid filter of the histTuple stage.
+            df.Filter(
+                f"{sf} > 0 && {top_pt_col} != 0",
+                "top pT SF > 0 and stored top pT weight, for the top pT normalisation",
+            )
             .Define("top_pt_norm_ratio", f"static_cast<double>({top_pt_col}) / {sf}")
             .Stats("top_pt_norm_ratio")
         )
