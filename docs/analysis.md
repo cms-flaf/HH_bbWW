@@ -35,19 +35,40 @@ DeepHME and the DNN producers run their ONNX models with one thread per session
 They still differ in the last digits between `x86_64-v3` and `x86_64-v4` nodes: compare them with a
 tolerance ([NN outputs and the CPU of the node](https://cms-flaf.github.io/FLAF/concepts/environment/#nn-outputs-and-the-cpu-of-the-node)).
 
-## Stored gen-level t̄t information
+## Gen-level t̄t information
 
-Processes with `genInfo: [ TT ]` store, next to the usual observables:
+Processes with `genInfo: [ TT ]` carry, next to the usual observables, the columns below. They are not
+matched at the anaTuple stage: the anaTuple keeps a pruned `GenPart`
+(`anaTuple.gen_particles` in `config/global.yaml`, see
+[Generator particles](https://cms-flaf.github.io/FLAF/configuration/anatuple/#generator-particles)),
+and `defineTTVariables` (`AnaProd/anaTupleDef.py`) computes the columns from it. The analysis stages
+call it from `DefineAnalysisSelection` (`Analysis/histTupleDef.py`); the anaTuple stage computes it in
+memory only, for the top-p<sub>T</sub> weight.
 
 | Column | Content | Read by |
 |---|---|---|
 | `TTInfo_nLeptonicW` | number of leptonically decaying W bosons (0, 1 or 2; τ counts as leptonic) | — (t̄t is not stitched: `TT` uses only the three decay-channel samples) |
-| `genTop_{pt,eta,phi,mass}` | last-copy top and anti-top, in this order | top-p<sub>T</sub> reweighting at `AnaTupleFileTask` (`genTop_pt`; configured for Run3_2022–2023BPix) |
+| `genTop_{pt,eta,phi,mass}` | last-copy top and anti-top, in this order | top-p<sub>T</sub> reweighting at `AnaTupleFileTask` (`genTop_pt`, computed in memory from `GenPart` there; configured for Run3_2022–2023BPix) |
 | `genTop_b_{pt,eta,phi}`, `genTop_lep_{pt,eta,phi,mass}` | the b quark and the W's charged lepton of each top | — |
 | `genTop_lep_gen_kind` | `GenLepton::Kind` of that lepton, -1 for a hadronic W | — |
 
-`TTInfo_*` columns must stay scalars: the anaTuple stores all columns that share a prefix as one
-collection, so an array under `TTInfo_` would turn the count into an array as well.
+`TTInfo_*` columns must stay scalars: columns that share a prefix are stored as one collection, so an
+array under `TTInfo_` would turn the count into an array as well.
+
+## AnaTuple preselection and analysis selection
+
+The `anaTuple:` section of `config/global.yaml` ([FLAF page](https://cms-flaf.github.io/FLAF/configuration/anatuple/))
+sets what the anaTuple keeps. Signals are not preselected. Data and backgrounds keep events with
+loose-ID lepton counts (`Electron_mvaIso >= -0.9`, `Muon_looseId`), jet counts (single lepton: at least
+four jets, counting a fat jet as two) and the HLT OR of the active triggers. The channels, jets, fat jets and
+leptons of the analysis are selected downstream, on each kinematic variation, by `defineAnalysisSelection`
+(`AnaProd/anaTupleDef.py`), called from `DefineAnalysisSelection` (`Analysis/histTupleDef.py`).
+The lepton generator matching is done there too, on the stored `GenPart`, `GenJet`, `GenJetAK8` and
+`SubGenJetAK8`.
+
+The legs in `config/Run3_<era>/triggers.yaml` match a trigger-object collection (`TrigObjEle`, `TrigObjMu`,
+from `anaTuple.trigger_objects`) through a named filter bit, for example `TrigObjMu_SingleMu`; the filter bits
+themselves are unchanged.
 
 ## Corrections in Run3_2024 and later
 
@@ -141,11 +162,17 @@ with the event numbers, and is stored as it is.
 
 ## Columns taken from the central tree
 
-`config/global.yaml` lists in `anaTuple_shift_invariant_columns` the anaTuple columns that no
-systematic shift changes: event numbers and dataset metadata, generator weights, the pileup, parton-
+The `anaTuple:` section of `config/global.yaml` (see
+[its FLAF page](https://cms-flaf.github.io/FLAF/configuration/anatuple/)) lists in
+`shift_invariant_columns` the anaTuple columns that no kinematic variation changes: event numbers and dataset metadata, generator weights, the pileup, parton-
 shower, PDF, scale and top-p<sub>T</sub> weights, pileup truth, the LHE record and the generator truth
 of the signal (`gen*`) and of t̄t (`TTInfo_*`, `genTop_*`). FLAF stores them in the central tree only
 and fills them in for events that only a shift selected, after checking that every variation agrees.
+This applies only when variation trees are stored in the anaTuple (`kinematic_variations.store`); with
+`store: consumed`, as configured here, the anaTuple holds the central tree with the NanoAOD inputs
+and every shape source is computed at AnalysisCache and HistTuple (see
+[Kinematic variations](https://cms-flaf.github.io/FLAF/configuration/kinematic-variations/)).
+The generator truth of the signal and of t̄t is computed downstream, so it does not appear in the anaTuple.
 
 - Only event-level generator quantities belong there. Generator information attached to a
   reconstructed object — `lepN_gen_*`, `centralJet_matchedGenJet_*`, the jet flavour labels — follows

@@ -55,8 +55,8 @@ def DefineAnalysisSelection(df, setup, dataset_name, isData, corrections):
         trigger_class = Triggers.Triggers(
             os.path.join(os.environ["ANALYSIS_PATH"], global_params["triggerFile"])
         )
-    # The generator matching of the selected objects (FLAF DefineGenObjects, as at AnaTuple
-    # production before the selection moved here), on the stored generator collections.
+    # The generator matching of the selected objects (FLAF DefineGenObjects), on the stored
+    # generator collections.
     mass = -1 if isData else setup.datasets[dataset_name].get("mass", -1)
     df = CommonBaseline.DefineGenObjects(df, isData=isData, isHH=mass > 0)
     dfw = DataFrameWrapper(df)

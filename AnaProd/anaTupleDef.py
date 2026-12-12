@@ -301,7 +301,6 @@ StoredBranches = {
         "idDeepTau2018v2p5VSe",
         "idDeepTau2018v2p5VSjet",
         "idDeepTau2018v2p5VSmu",
-        "genPartIdx",
     ],
     "Jet": [
         "pt",
@@ -320,6 +319,8 @@ StoredBranches = {
         "btagUParTAK4B",
         "chEmEF",
         "chHEF",
+        # chMultiplicity, neMultiplicity: inputs of the v15 (2024+) tight jet ID.
+        "chMultiplicity",
         "genJetIdx",
         "hadronFlavour",
         "hfadjacentEtaStripsSize",
@@ -335,6 +336,7 @@ StoredBranches = {
         "nSVs",
         "neEmEF",
         "neHEF",
+        "neMultiplicity",
         "partonFlavour",
         "rawFactor",
     ],
@@ -808,9 +810,7 @@ def defineTTVariables(dfw):
         " GenPart_genPartIdxMother, GenPart_pt, GenPart_eta, GenPart_phi,"
         " GenPart_mass)",
     )
-    # What the TT stitcher selects on (FLAF/Processors/MCStitchingTT.py). It runs again at
-    # AnaTupleMerge, where GenPart is gone, and reads this count back from the anaTuple; it
-    # has no other way to get it there, so a missing branch fails the merge.
+    # What the TT stitcher selects on (FLAF/Processors/MCStitchingTT.py).
     dfw.Define("TTInfo_nLeptonicW", "TTInfo.nLeptonicW()")
     for slot in [0, 1]:
         dfw.Define(
@@ -858,9 +858,6 @@ signals_without_hvv = {
     "GluGluToBulkGraviton_bbTauTau",
 }
 
-has_gen_hvv = None
-
-
 current_dataset = None
 
 
@@ -878,9 +875,10 @@ def hasGenHVV(setup, dataset_name):
 
 
 def Initialize(setup, dataset_name):
-    global has_gen_hvv, current_dataset
+    global current_dataset
     current_dataset = dataset_name
-    has_gen_hvv = hasGenHVV(setup, dataset_name)
+    # Raises for a signal in neither set before the production, not later at HistTuple.
+    hasGenHVV(setup, dataset_name)
 
 
 def addAllVariables(
@@ -931,10 +929,15 @@ def addAllVariables(
         for var in variables
         if not dfw.df.HasColumn(f"{obj}_{var}") and dfw.df.HasColumn(f"{obj}{var}")
     ]
-    # Every HLT path of triggers.yaml that the input has: the matching is made downstream.
+    # Every HLT path of triggers.yaml: the matching is made downstream. A path the input's HLT
+    # menu does not have did not fire; defined as false, every file of a dataset has the same
+    # columns for the merge.
     for entry in trigger_class.trigger_dict.values():
         for key in ["path", "path_data", "path_MC"]:
-            stored += [p for p in entry.get(key, []) if dfw.df.HasColumn(p)]
+            for path in entry.get(key, []):
+                if not dfw.df.HasColumn(path):
+                    dfw.df = dfw.df.Define(path, "false")
+                stored.append(path)
     # The inputs of the kinematic variations computed downstream: missing ones stop here.
     required = KinematicVariations.standard_input_columns(
         corrections, global_params, isData

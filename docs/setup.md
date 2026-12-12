@@ -46,8 +46,8 @@ datacard's process list; the dilepton spin-0 card fits `GluGluToRadion_bbWW_2L`,
 `GluGluToRadion_bbWW_1L` and `GluGluToRadion_bbTauTau` together, as one signal under one signal
 strength r (the spin-2 card the three `GluGluToBulkGraviton` ones). A signal added to a physics model must also be registered in
 `AnaProd/anaTupleDef.py`: in `signals_with_hvv` when its decay has an H→VV, whose gen-level
-candidate the anaTuple then stores, or in `signals_without_hvv` otherwise. The AnaTuple job of
-an unregistered signal stops at start-up. The samples cover Run3_2022 through Run3_2023BPix; later eras have no
+candidate is then reconstructed downstream (AnalysisCache and HistTuple) from the stored `GenPart`, or in
+`signals_without_hvv` otherwise. An unregistered signal stops with an error when `hasGenHVV` is evaluated. The samples cover Run3_2022 through Run3_2023BPix; later eras have no
 resonant sample produced yet, so the model loads there with no signal in it. AnaTuple production
 uses this same model (`phys_model: Run3_Model` in `config/user_custom.yaml`; see the repository
 README). The single-Higgs background group is `H` (ggH, VBFH, VH and tt̄H summed into that
