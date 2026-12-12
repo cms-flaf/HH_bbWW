@@ -121,7 +121,7 @@ class DLCards(unittest.TestCase):
                 "TT": ["TT", "ttV"],
                 "DY": ["DY_M_10to50", "DY_M_50"],
                 "ST": ["ST"],
-                "Minor": ["VV", "VVV", "ggH", "VBFH", "VH", "ttH", "W"],
+                "Minor": ["VV", "VVV", "ggH", "VBFH", "VH", "ttH", "HH", "W"],
             },
         )
         # no boosted control regions: the boosted category is fitted in the SR only
@@ -135,9 +135,10 @@ class DLCards(unittest.TestCase):
         self.assertEqual(m.dropped_in("SR_recovery"), set())
         self.assertEqual(m.member_uncs["QCD_scale_TT"], [("TT", (-0.036, 0.025))])
         self.assertEqual(m.member_uncs["QCD_scale_ttV"], [("ttV", (-0.12, 0.12))])
-        self.assertEqual(len(m.member_uncs["PDF_alphas"]), 11)
+        self.assertEqual(len(m.member_uncs["PDF_alphas"]), 12)
         self.assertEqual(m.member_uncs["QCD_scale_VV"], [("VV", (-0.03, 0.03))])
         self.assertEqual(m.member_uncs["QCD_scale_VVV"], [("VVV", (-0.1, 0.1))])
+        self.assertEqual(m.member_uncs["QCD_scale_HH"], [("HH", (-0.223, 0.058))])
         # single H per production mode
         self.assertEqual(m.member_uncs["QCDscale_ggH"], [("ggH", (-0.067, 0.046))])
         self.assertEqual(m.member_uncs["QCDscale_qqH"], [("VBFH", (-0.003, 0.005))])
@@ -204,7 +205,7 @@ class SLCards(unittest.TestCase):
                 "W": ["W"],
                 "ST": ["ST"],
                 "DY": ["DY_M_10to50", "DY_M_50"],
-                "Minor": ["VV", "VVV", "ggH", "VBFH", "VH", "ttH"],
+                "Minor": ["VV", "VVV", "ggH", "VBFH", "VH", "ttH", "HH"],
                 "Fakes": ["Fakes"],
             },
         )
@@ -215,7 +216,7 @@ class SLCards(unittest.TestCase):
         # the DL numbers, with the SL process names
         self.assertEqual(m.member_uncs["QCD_scale_TT"], [("TT", (-0.036, 0.025))])
         self.assertEqual(m.member_uncs["QCD_scale_DY"], [("DY_M_50", (-0.011, 0.007))])
-        self.assertEqual(len(m.member_uncs["PDF_alphas"]), 11)
+        self.assertEqual(len(m.member_uncs["PDF_alphas"]), 12)
         self.assertIn(("W", (-0.01, 0.01)), m.member_uncs["PDF_alphas"])
         names = {
             u["name"]
