@@ -172,21 +172,21 @@ nuisance that constrains nothing and looks fine.
 
 A `shape:` entry costs more than a `norm:` one, and in a way that is easy to get wrong. A
 `norm:` entry is a weight expression evaluated on the central tree, so registering one and
-re-running the histTuple step is enough. A `shape:` entry names a *shifted tree*, and
-`HistTupleProducer` opens that tree in the anaTuple **and in every AnalysisCache it reads**
-(DNN, DeepHME). A source can therefore be present in the anaTuples and still fail, because
-the caches were produced before it was registered — the symptom is
-`ERROR: tree Events__<source>__Up not found in file ...` pointing at a `luigi-tmp` cache
-file, not at the anaTuple. Checking the anaTuple alone is not sufficient. Adding a new
-`shape:` source means regenerating the caches, so it belongs with an anaTuple production
-rather than a weights-only re-run.
+re-running the histTuple step is enough. A `shape:` entry names a *shifted tree*. The anaTuple
+stores the central tree only (`kinematic_variations.store: consumed`); the shifted trees are computed
+by the kinematic variations (`kinematic_variations.compute` in `config/global.yaml`: JER, JES_Total,
+EleES, EleSmear, ScaRe) at AnalysisCache and HistTuple, see
+[Kinematic variations](https://cms-flaf.github.io/FLAF/configuration/kinematic-variations/).
+`HistTupleProducer` reads each shifted tree from every AnalysisCache it uses (DNN, DeepHME) as well
+as computing it from the anaTuple, so a source registered after the caches were produced fails with
+`ERROR: tree Events__<source>__Up not found in file ...` pointing at a `luigi-tmp` cache file. Adding
+a new `shape:` source therefore means regenerating the caches rather than a weights-only re-run.
 
 An event that only a shift moves into the selection (typically JES or JER) enters that shift's
-template with its real weight. The generator-level inputs of `weight_base` are listed in
-`anaTuple_shift_invariant_columns` (see [Analysis](analysis.md#columns-taken-from-the-central-tree)),
-so the central tree carries them for that event too and the merge computes its `weight_base`. In
-anaTuples produced before that list existed such events had weight 0, so they were missing from the
-shifted templates.
+template with its real weight. The analysis selection is applied on each variation downstream, and
+the generator-level inputs of `weight_base` are shift invariant
+(`anaTuple.shift_invariant_columns`, see [Analysis](analysis.md#columns-taken-from-the-central-tree)),
+so the weight of such an event is that of the central tree.
 
 #### Correlating and decorrelating across eras
 

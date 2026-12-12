@@ -1,5 +1,12 @@
 import AnaProd.baseline as AnaBaseline
 import FLAF.Common.BaselineSelection as CommonBaseline
+import FLAF.Common.KinematicVariations as KinematicVariations
+from FLAF.Common.AnaTupleSelection import (
+    active_trigger_paths,
+    define_active_trigger_or,
+    selection_cuts,
+)
+from FLAF.Common.Setup import anaTupleParam
 
 loadTF = False
 loadHHBtag = False
@@ -183,7 +190,6 @@ defaultColToSave = [
     # "PuppiMET_covYY",
     # "PuppiMET_significance",
     "PuppiMET_sumEt",
-    "nJet",
     "PV_npvs",
     "SoftActivityJetHT",
     "SoftActivityJetHT2",
@@ -222,6 +228,187 @@ MCObservables = [
 ]
 
 PtEtaPhiM = ["pt", "eta", "phi", "mass"]
+
+# Generator collections the anaTuple keeps whole (every branch of the input): all generator
+# matching is made downstream (FLAF DefineGenObjects, the leg match in defineLeptonVariables).
+StoredGenCollections = ["GenPart", "GenJet", "GenJetAK8", "SubGenJetAK8"]
+
+# NanoAOD branches the anaTuple keeps, by collection: every branch the analysis reads downstream
+# (Analysis/, AnaProd/baseline.py), besides the inputs of the kinematic corrections, which
+# Corrections.kinematicInputBranches adds. A variable that NanoAOD has for both electrons and
+# muons is kept for both. A branch the input does not have (data, another NanoAOD
+# version) is not stored; the analysis code reading it fails downstream. A new variable on a
+# NanoAOD branch not listed here needs new anaTuples.
+StoredBranches = {
+    "Electron": [
+        "pt",
+        "eta",
+        "phi",
+        "mass",
+        "charge",
+        "deltaEtaSC",
+        "superclusterEta",
+        "dxy",
+        "dz",
+        "jetIdx",
+        "miniPFRelIso_all",
+        "mvaIso",
+        "mvaIso_WP80",
+        "mvaIso_WP90",
+        "mvaNoIso",
+        "mvaNoIso_WP80",
+        "mvaNoIso_WP90",
+        "pfRelIso03_all",
+        "r9",
+        "sip3d",
+        "isPFcand",
+        "genPartIdx",
+    ],
+    "Muon": [
+        "pt",
+        "eta",
+        "phi",
+        "mass",
+        "charge",
+        "highPtId",
+        "isPFcand",
+        "jetIdx",
+        "looseId",
+        "mediumId",
+        "mediumPromptId",
+        "miniIsoId",
+        "miniPFRelIso_all",
+        "mvaMuID_WP",
+        "nTrackerLayers",
+        "pfIsoId",
+        "pfRelIso03_all",
+        "pfRelIso04_all",
+        "tightId",
+        "tkRelIso",
+        "bsConstrainedPt",
+        "dxy",
+        "dz",
+        "sip3d",
+        "genPartIdx",
+    ],
+    "Tau": [
+        "pt",
+        "eta",
+        "phi",
+        "mass",
+        "decayMode",
+        "dz",
+        "idDeepTau2018v2p5VSe",
+        "idDeepTau2018v2p5VSjet",
+        "idDeepTau2018v2p5VSmu",
+    ],
+    "Jet": [
+        "pt",
+        "eta",
+        "phi",
+        "mass",
+        "PNetRegPtRawCorr",
+        "PNetRegPtRawCorrNeutrino",
+        "PNetRegPtRawRes",
+        "area",
+        "btagPNetB",
+        "btagPNetCvB",
+        "btagPNetCvL",
+        "btagPNetQvG",
+        "btagPNetTauVJet",
+        "btagUParTAK4B",
+        "chEmEF",
+        "chHEF",
+        # chMultiplicity, neMultiplicity: inputs of the v15 (2024+) tight jet ID.
+        "chMultiplicity",
+        "genJetIdx",
+        "hadronFlavour",
+        "hfadjacentEtaStripsSize",
+        "hfcentralEtaStripSize",
+        "hfsigmaEtaEta",
+        "hfsigmaPhiPhi",
+        "jetId",
+        "muEF",
+        "muonSubtrFactor",
+        "nConstituents",
+        "nElectrons",
+        "nMuons",
+        "nSVs",
+        "neEmEF",
+        "neHEF",
+        "neMultiplicity",
+        "partonFlavour",
+        "rawFactor",
+    ],
+    "FatJet": [
+        "pt",
+        "eta",
+        "phi",
+        "mass",
+        "area",
+        "genJetAK8Idx",
+        "hadronFlavour",
+        "jetId",
+        "lsf3",
+        "msoftdrop",
+        "n2b1",
+        "n3b1",
+        "nConstituents",
+        "particleNetWithMass_H4qvsQCD",
+        "particleNetWithMass_HbbvsQCD",
+        "particleNetWithMass_HccvsQCD",
+        "particleNetWithMass_QCD",
+        "particleNetWithMass_TvsQCD",
+        "particleNetWithMass_WvsQCD",
+        "particleNetWithMass_ZvsQCD",
+        "particleNet_QCD",
+        "particleNet_QCD0HF",
+        "particleNet_QCD1HF",
+        "particleNet_QCD2HF",
+        "particleNet_XbbVsQCD",
+        "particleNet_XccVsQCD",
+        "particleNet_XggVsQCD",
+        "particleNet_XqqVsQCD",
+        "particleNet_XteVsQCD",
+        "particleNet_XtmVsQCD",
+        "particleNet_XttVsQCD",
+        "particleNet_massCorr",
+        "rawFactor",
+        "subJetIdx1",
+        "subJetIdx2",
+        "tau1",
+        "tau2",
+        "tau3",
+        "tau4",
+    ],
+    "SubJet": [
+        "pt",
+        "eta",
+        "phi",
+        "mass",
+        "btagDeepB",
+        "hadronFlavour",
+        "nBHadrons",
+        "nCHadrons",
+        "rawFactor",
+    ],
+    "PuppiMET": ["pt", "phi", "sumEt"],
+    "MET": ["pt", "phi"],
+    "PFMET": ["pt", "phi"],
+    "DeepMETResponseTune": ["pt", "phi"],
+    "DeepMETResolutionTune": ["pt", "phi"],
+    "Rho": ["fixedGridRhoFastjetAll"],
+    "Flag": [
+        "BadPFMuonDzFilter",
+        "BadPFMuonFilter",
+        "EcalDeadCellTriggerPrimitiveFilter",
+        "ecalBadCalibFilter",
+        "eeBadScFilter",
+        "globalSuperTightHalo2016Filter",
+        "goodVertices",
+        "hfNoisyHitsFilter",
+    ],
+}
 
 
 def getDefaultColumnsToSave(isData):
@@ -581,10 +768,9 @@ def defineSignalVariables(dfw):
 def defineGenVariables(dfw, dataset_cfg):
     """Gen-level variables, defined before the event selection.
 
-    The MC observables and the information the process declares with `genInfo`.
-    TT: the scalar TTInfo_nLeptonicW, and a genTop collection ordered {top, anti-top} with the
-    last-copy top, its b quark and its W's charged lepton (pt/eta/phi/mass, no b mass), plus
-    the lepton's GenLepton::Kind (-1 if hadronic).
+    The MC observables are stored. The information the process declares with `genInfo` is
+    computed from GenPart by the analysis stages (defineTTVariables); here it is defined in memory
+    only, for the weights of this stage.
     """
     for var in MCObservables:
         if isinstance(var, tuple):
@@ -601,52 +787,59 @@ def defineGenVariables(dfw, dataset_cfg):
             "is not implemented in anaTupleDef."
         )
     if "TT" in gen_info:
-        import os
+        # In memory only, for the top-pt weight of this stage; the analysis stages compute them
+        # from the stored GenPart (defineTTVariables).
+        defineTTVariables(dfw)
 
-        from FLAF.Common.Utilities import DeclareHeader
 
-        flaf_dir = os.path.dirname(
-            os.path.dirname(os.path.abspath(CommonBaseline.__file__))
-        )
-        DeclareHeader(os.path.join(flaf_dir, "include", "GenProcess", "TT.h"))
+def defineTTVariables(dfw):
+    """TT: the scalar TTInfo_nLeptonicW, and a genTop collection ordered {top, anti-top} with the
+    last-copy top, its b quark and its W's charged lepton (pt/eta/phi/mass, no b mass), plus the
+    lepton's GenLepton::Kind (-1 if hadronic). Needs genLeptons."""
+    import os
+
+    from FLAF.Common.Utilities import DeclareHeader
+
+    flaf_dir = os.path.dirname(
+        os.path.dirname(os.path.abspath(CommonBaseline.__file__))
+    )
+    DeclareHeader(os.path.join(flaf_dir, "include", "GenProcess", "TT.h"))
+    dfw.Define(
+        "TTInfo",
+        "gen_process::tt::identify(GenPart_pdgId, GenPart_statusFlags,"
+        " GenPart_genPartIdxMother, GenPart_pt, GenPart_eta, GenPart_phi,"
+        " GenPart_mass)",
+    )
+    # What the TT stitcher selects on (FLAF/Processors/MCStitchingTT.py).
+    dfw.Define("TTInfo_nLeptonicW", "TTInfo.nLeptonicW()")
+    for slot in [0, 1]:
         dfw.Define(
-            "TTInfo",
-            "gen_process::tt::identify(GenPart_pdgId, GenPart_statusFlags,"
-            " GenPart_genPartIdxMother, GenPart_pt, GenPart_eta, GenPart_phi,"
-            " GenPart_mass)",
+            f"genTop_lep{slot}_p4",
+            "reco_tau::gen_truth::lastCopyP4ByGenPartIndex(genLeptons,"
+            f" TTInfo.lep_index[{slot}])",
         )
-        # What the TT stitcher selects on (FLAF/Processors/MCStitchingTT.py). It runs again at
-        # AnaTupleMerge, where GenPart is gone, and reads this count back from the anaTuple; it
-        # has no other way to get it there, so a missing branch fails the merge.
-        dfw.DefineAndAppend("TTInfo_nLeptonicW", "TTInfo.nLeptonicW()")
-        for slot in [0, 1]:
+    # The per-top arrays must not share the TTInfo_ prefix with the scalar count:
+    # FuseAnaTuples stores all columns of one prefix as one collection.
+    p4s = {
+        "genTop": ("TTInfo.top_p4[0]", "TTInfo.top_p4[1]"),
+        "genTop_b": ("TTInfo.b_p4[0]", "TTInfo.b_p4[1]"),
+        "genTop_lep": ("genTop_lep0_p4", "genTop_lep1_p4"),
+    }
+    for prefix, (from_top, from_antitop) in p4s.items():
+        for var in PtEtaPhiM:
+            if prefix == "genTop_b" and var == "mass":
+                continue  # always zero in NanoAOD
             dfw.Define(
-                f"genTop_lep{slot}_p4",
-                "reco_tau::gen_truth::lastCopyP4ByGenPartIndex(genLeptons,"
-                f" TTInfo.lep_index[{slot}])",
+                f"{prefix}_{var}",
+                f"ROOT::VecOps::RVec<float>{{static_cast<float>({from_top}.{var}()),"
+                f" static_cast<float>({from_antitop}.{var}())}}",
             )
-        # The per-top arrays must not share the TTInfo_ prefix with the scalar count:
-        # FuseAnaTuples stores all columns of one prefix as one collection.
-        p4s = {
-            "genTop": ("TTInfo.top_p4[0]", "TTInfo.top_p4[1]"),
-            "genTop_b": ("TTInfo.b_p4[0]", "TTInfo.b_p4[1]"),
-            "genTop_lep": ("genTop_lep0_p4", "genTop_lep1_p4"),
-        }
-        for prefix, (from_top, from_antitop) in p4s.items():
-            for var in PtEtaPhiM:
-                if prefix == "genTop_b" and var == "mass":
-                    continue  # always zero in NanoAOD
-                dfw.DefineAndAppend(
-                    f"{prefix}_{var}",
-                    f"ROOT::VecOps::RVec<float>{{static_cast<float>({from_top}.{var}()),"
-                    f" static_cast<float>({from_antitop}.{var}())}}",
-                )
-        dfw.DefineAndAppend(
-            "genTop_lep_gen_kind",
-            "ROOT::VecOps::RVec<int>{"
-            "reco_tau::gen_truth::kindByGenPartIndex(genLeptons, TTInfo.lep_index[0]),"
-            " reco_tau::gen_truth::kindByGenPartIndex(genLeptons, TTInfo.lep_index[1])}",
-        )
+    dfw.Define(
+        "genTop_lep_gen_kind",
+        "ROOT::VecOps::RVec<int>{"
+        "reco_tau::gen_truth::kindByGenPartIndex(genLeptons, TTInfo.lep_index[0]),"
+        " reco_tau::gen_truth::kindByGenPartIndex(genLeptons, TTInfo.lep_index[1])}",
+    )
 
 
 # The signal entries of the physics models, by whether their decay has an H->VV, which
@@ -665,20 +858,45 @@ signals_without_hvv = {
     "GluGluToBulkGraviton_bbTauTau",
 }
 
-has_gen_hvv = None
+current_dataset = None
+
+
+def store_trigger_paths(df, trigger_dict, isData):
+    """df with every HLT path of triggers.yaml that applies to the sample, and their names: the
+    trigger matching is made downstream. A path a data file's HLT menu does not have did not fire
+    (false), so every file of a dataset has the same columns for the merge; in MC a missing path is
+    an error, as in FLAF's trigger selection."""
+    paths = []
+    for entry in trigger_dict.values():
+        for key in ["path", "path_data" if isData else "path_MC"]:
+            for path in entry.get(key, []):
+                if not df.HasColumn(path):
+                    if not isData:
+                        raise RuntimeError(f"HLT path {path} is not in the input.")
+                    df = df.Define(path, "false")
+                if path not in paths:
+                    paths.append(path)
+    return df, paths
+
+
+def hasGenHVV(setup, dataset_name):
+    """Whether the dataset is a signal whose decay has an H->VV (defineSignalVariables)."""
+    original = setup.original_process(setup.datasets[dataset_name]["process_name"])
+    if setup.phys_model.listed_process_type(original) != "signals":
+        return False
+    if original not in signals_with_hvv | signals_without_hvv:
+        raise RuntimeError(
+            f"Signal '{original}' of dataset '{dataset_name}' is in neither"
+            " signals_with_hvv nor signals_without_hvv."
+        )
+    return original in signals_with_hvv
 
 
 def Initialize(setup, dataset_name):
-    global has_gen_hvv
-    original = setup.original_process(setup.datasets[dataset_name]["process_name"])
-    has_gen_hvv = False
-    if setup.phys_model.listed_process_type(original) == "signals":
-        if original not in signals_with_hvv | signals_without_hvv:
-            raise RuntimeError(
-                f"Signal '{original}' of dataset '{dataset_name}' is in neither"
-                " signals_with_hvv nor signals_without_hvv."
-            )
-        has_gen_hvv = original in signals_with_hvv
+    global current_dataset
+    current_dataset = dataset_name
+    # Raises for a signal in neither set before the production, not later at HistTuple.
+    hasGenHVV(setup, dataset_name)
 
 
 def addAllVariables(
@@ -695,6 +913,82 @@ def addAllVariables(
     *,
     corrections,
 ):
+    """AnaTuple production: the preselection of anaTuple.selection, and the branches the analysis
+    reads. Every selection a kinematic variation changes is made downstream
+    (defineAnalysisSelection), on the variation computed there."""
+    if current_dataset is None:
+        raise RuntimeError(
+            "anaTupleDef.Initialize(setup, dataset_name) was not called."
+        )
+    selection = anaTupleParam(global_params, "selection")
+    for obj in ["Electron", "Muon"]:
+        dfw.Define(
+            f"n{obj}Loose", f"static_cast<int>(Sum({selection['loose_id'][obj]}))"
+        )
+    for cut in selection_cuts(selection, current_dataset, dataset_cfg):
+        if cut == "active_triggers":
+            paths = active_trigger_paths(
+                global_params, trigger_class.trigger_dict, isData
+            )
+            dfw.df = define_active_trigger_or(dfw.df, paths, isData, "HLT_active")
+            dfw.Filter("HLT_active", "active triggers")
+        else:
+            dfw.Filter(selection["cuts"][cut], cut)
+
+    stored = [
+        f"{obj}_{var}"
+        for obj, variables in StoredBranches.items()
+        for var in variables
+        if dfw.df.HasColumn(f"{obj}_{var}")
+    ]
+    stored += [
+        f"{obj}{var}"
+        for obj, variables in StoredBranches.items()
+        for var in variables
+        if not dfw.df.HasColumn(f"{obj}_{var}") and dfw.df.HasColumn(f"{obj}{var}")
+    ]
+    dfw.df, paths = store_trigger_paths(dfw.df, trigger_class.trigger_dict, isData)
+    stored += paths
+    # The inputs of the kinematic variations computed downstream: missing ones stop here.
+    required = KinematicVariations.standard_input_columns(
+        corrections, global_params, isData
+    )
+    missing = [
+        c for c in required if not any(dfw.df.HasColumn(a) for a in c.split("|"))
+    ]
+    if missing:
+        raise RuntimeError(f"The input lacks {missing}, which the variations need.")
+    for column in required:
+        stored += [a for a in column.split("|") if dfw.df.HasColumn(a)]
+    if not isData:
+        defined = {str(c) for c in dfw.df.GetDefinedColumnNames()}
+        input_columns = sorted(
+            str(c) for c in dfw.df.GetColumnNames() if str(c) not in defined
+        )
+        stored += [
+            c
+            for c in input_columns
+            if any(c.startswith(f"{coll}_") for coll in StoredGenCollections)
+        ]
+    for column in stored:
+        if column not in dfw.colToSave:
+            dfw.colToSave.append(column)
+
+
+def defineAnalysisSelection(
+    dfw,
+    syst_name,
+    isData,
+    trigger_class,
+    lepton_legs,
+    global_params,
+    channels,
+    *,
+    corrections,
+):
+    """The selection made on every variation downstream (AnalysisCache, HistTuple), after the
+    variation interface: the jet veto map, the HWW candidate, extra leptons, jets, MET, and the
+    trigger matching on the stored trigger objects."""
     print(f"Adding variables for {syst_name}")
     dfw.Apply(
         corrections.JetVetoMap.GetJetVetoMap
@@ -719,10 +1013,10 @@ def addAllVariables(
 
     dfw.Apply(
         AnaBaseline.selectJets,
-        min_n_effective_jets_SL=global_params["anaTupleSelection"][
+        min_n_effective_jets_SL=global_params["jetSelection"][
             "min_n_effective_jets_SL"
         ],
-        min_n_effective_jets_DL=global_params["anaTupleSelection"][
+        min_n_effective_jets_DL=global_params["jetSelection"][
             "min_n_effective_jets_DL"
         ],
         era=global_params["era"],
@@ -734,14 +1028,5 @@ def addAllVariables(
     defineMETVariables(dfw, global_params["met_type"])
 
     if trigger_class is not None:
-        hltBranches = dfw.Apply(
-            trigger_class.ApplyTriggers, lepton_legs, isData, applyTriggerFilter
-        )
+        hltBranches = dfw.Apply(trigger_class.ApplyTriggers, lepton_legs, isData, False)
         dfw.colToSave.extend(hltBranches)
-
-    if has_gen_hvv is None:
-        raise RuntimeError(
-            "anaTupleDef.Initialize(setup, dataset_name) was not called."
-        )
-    if has_gen_hvv:
-        defineSignalVariables(dfw)
