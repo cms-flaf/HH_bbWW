@@ -45,7 +45,8 @@ trigger_class = None
 def DefineAnalysisSelection(df, setup, dataset_name, isData, corrections):
     """The selection of the analysis on the variation df describes (computed by the variation
     interface or read from the anaTuple), with the columns an anaTuple of the selected objects
-    would hold: legType as int, and the counter n<collection> of every selected collection."""
+    would hold: legType as int, and the counter n<collection> of every selected collection.
+    """
     import AnaProd.anaTupleDef as anaTupleDef
 
     global trigger_class
