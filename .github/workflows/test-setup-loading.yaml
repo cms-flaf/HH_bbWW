@@ -3,7 +3,7 @@ name: Test Setup Loading
 on:
   pull_request:
     types: [ "opened", "synchronize", "reopened", "labeled" ]
-    branches: [ "main" ]
+    branches: [ "main", "v_next" ]
 
 permissions:
   contents: read
