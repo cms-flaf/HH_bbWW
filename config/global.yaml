@@ -148,12 +148,14 @@ corrections: &corrections_default
     ana: bbWW
     tagger: particleNetWithMass_HbbvsQCD
     fatJetName: fatbjet # SelectedFatJet
+  # Kinematic corrections: also at AnalysisCache and HistTuple, which compute the kinematic
+  # variations (kinematic_variations.compute).
   muScaRe: {
-    stage: AnaTuple,
+    stages: [ AnaTuple, AnalysisCache, HistTuple ],
     mu_pt_for_ScaReApplication: "nano",
     selection: "Muon_looseId",
   }
-  eleES: { stages: [ AnaTuple, AnalysisCache ] }
+  eleES: { stages: [ AnaTuple, AnalysisCache, HistTuple ] }
   lumi: { stage: AnaTuple }
   xs: { stage: AnaTuple }
   gen: { stage: AnaTuple }
@@ -163,9 +165,9 @@ corrections: &corrections_default
     stages: [ AnaTuple, AnaTupleMerge ]
     branch: PSWeight
   base: { stage: AnaTupleMerge }
-  JEC: { stage: AnaTuple }
+  JEC: { stages: [ AnaTuple, AnalysisCache, HistTuple ] }
   JER:
-    stage: AnaTuple
+    stages: [ AnaTuple, AnalysisCache, HistTuple ]
     apply_jet_horns_fix: true
   btag:
     normCacheProducer: BtagShape
