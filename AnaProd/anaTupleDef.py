@@ -861,6 +861,24 @@ signals_without_hvv = {
 current_dataset = None
 
 
+def store_trigger_paths(df, trigger_dict, isData):
+    """df with every HLT path of triggers.yaml that applies to the sample, and their names: the
+    trigger matching is made downstream. A path a data file's HLT menu does not have did not fire
+    (false), so every file of a dataset has the same columns for the merge; in MC a missing path is
+    an error, as in FLAF's trigger selection."""
+    paths = []
+    for entry in trigger_dict.values():
+        for key in ["path", "path_data" if isData else "path_MC"]:
+            for path in entry.get(key, []):
+                if not df.HasColumn(path):
+                    if not isData:
+                        raise RuntimeError(f"HLT path {path} is not in the input.")
+                    df = df.Define(path, "false")
+                if path not in paths:
+                    paths.append(path)
+    return df, paths
+
+
 def hasGenHVV(setup, dataset_name):
     """Whether the dataset is a signal whose decay has an H->VV (defineSignalVariables)."""
     original = setup.original_process(setup.datasets[dataset_name]["process_name"])
@@ -929,15 +947,8 @@ def addAllVariables(
         for var in variables
         if not dfw.df.HasColumn(f"{obj}_{var}") and dfw.df.HasColumn(f"{obj}{var}")
     ]
-    # Every HLT path of triggers.yaml: the matching is made downstream. A path the input's HLT
-    # menu does not have did not fire; defined as false, every file of a dataset has the same
-    # columns for the merge.
-    for entry in trigger_class.trigger_dict.values():
-        for key in ["path", "path_data", "path_MC"]:
-            for path in entry.get(key, []):
-                if not dfw.df.HasColumn(path):
-                    dfw.df = dfw.df.Define(path, "false")
-                stored.append(path)
+    dfw.df, paths = store_trigger_paths(dfw.df, trigger_class.trigger_dict, isData)
+    stored += paths
     # The inputs of the kinematic variations computed downstream: missing ones stop here.
     required = KinematicVariations.standard_input_columns(
         corrections, global_params, isData
