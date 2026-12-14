@@ -15,56 +15,56 @@ lep2_type:
 
 lep1_phi:
   x_bins: "50|-3.2:3.2"
-  x_title: lep1_phi
+  x_title: "Lepton 1 #phi"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 lep2_phi:
   x_bins: "50|-3.2:3.2"
-  x_title: lep2_phi
+  x_title: "Lepton 2 #phi"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 lep1_eta:
   x_bins: "50|-2.5:2.5"
-  x_title: lep1_eta
+  x_title: "Lepton 1 #eta"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 lep2_eta:
   x_bins: "50|-2.5:2.5"
-  x_title: lep2_eta
+  x_title: "Lepton 2 #eta"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 lep1_pt:
-  x_bins: "50|20:300"
-  x_title: lep1_pt [GeV]
-  y_title: Events
+  x_bins: [ 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 350, 400, 500 ]
+  x_title: "Lepton 1 p_{T} [GeV]"
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 lep2_pt:
-  x_bins: "50|20:300"
-  x_title: lep2_pt [GeV]
+  x_bins: "29|10:300"
+  x_title: "Lepton 2 p_{T} [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 lep1_mass:
   x_bins: "50|0:500"
-  x_title: lep1_mass [GeV]
+  x_title: "Lepton 1 mass [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 lep2_mass:
   x_bins: "50|0:500"
-  x_title: lep2_mass [GeV]
+  x_title: "Lepton 2 mass [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
@@ -129,56 +129,56 @@ lep2_pt_vs_eta:
 
 bjet1_phi:
   x_bins: "50|-3.2:3.2"
-  x_title: bjet1_phi
+  x_title: "b jet 1 #phi"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 bjet2_phi:
   x_bins: "50|-3.2:3.2"
-  x_title: bjet2_phi
+  x_title: "b jet 2 #phi"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 bjet1_eta:
   x_bins: "50|-2.5:2.5"
-  x_title: bjet1_eta
+  x_title: "b jet 1 #eta"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 bjet2_eta:
   x_bins: "50|-2.5:2.5"
-  x_title: bjet2_eta
+  x_title: "b jet 2 #eta"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 bjet1_pt:
-  x_bins: "50|20:500"
-  x_title: bjet1_pt [GeV]
+  x_bins: "24|20:500"
+  x_title: "b jet 1 p_{T} [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 bjet2_pt:
-  x_bins: "50|20:500"
-  x_title: bjet2_pt [GeV]
+  x_bins: "24|20:500"
+  x_title: "b jet 2 p_{T} [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 bjet1_mass:
-  x_bins: "20|0:200"
-  x_title: bjet1_mass [GeV]
+  x_bins: "25|0:50"
+  x_title: "b jet 1 mass [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 bjet2_mass:
-  x_bins: "20|0:200"
-  x_title: bjet2_mass [GeV]
+  x_bins: "25|0:50"
+  x_title: "b jet 2 mass [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
@@ -228,18 +228,18 @@ wjet2_eta:
   divide_by_bin_width: False
 
 wjet1_pt:
-  x_bins: "50|20:500"
-  x_title: wjet1_pt [GeV]
-  y_title: Events
+  x_bins: [ 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 700, 800 ]
+  x_title: "W jet 1 p_{T} [GeV]"
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 wjet2_pt:
-  x_bins: "50|20:500"
-  x_title: wjet2_pt [GeV]
-  y_title: Events
+  x_bins: [ 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 700, 800 ]
+  x_title: "W jet 2 p_{T} [GeV]"
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 wjet1_mass:
   x_bins: "20|0:200"
@@ -273,7 +273,7 @@ wjet2_btagPNetB:
 
 fatbjet_phi:
   x_bins: "50|-3.2:3.2"
-  x_title: fatbjet_phi
+  x_title: "H#rightarrowbb AK8 jet #phi"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
@@ -286,11 +286,11 @@ fatbjet_eta:
   divide_by_bin_width: False
 
 fatbjet_pt:
-  x_bins: "35|150:500"
+  x_bins: [ 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 700 ]
   x_title: fatbjet pt [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 fatbjet_mass:
   x_bins: "50|0:300"
@@ -373,11 +373,11 @@ fatwjet_eta:
   divide_by_bin_width: False
 
 fatwjet_pt:
-  x_bins: "50|20:500"
+  x_bins: [ 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 520, 540, 560, 580, 600, 700, 800, 1000 ]
   x_title: fatwjet pt [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 fatwjet_mass:
   x_bins: "20|0:200"
@@ -440,14 +440,16 @@ met_phi:
 ########## ll BEGIN ##########
 
 ll_mass:
-  x_bins: "100|0.0:400.0"
+  x_bins: "150|0:600"
+  # one histogram serves regions with different m_ll windows: plot range per region (stored 4 GeV bins)
+  x_rebin: { SR: "20|0:80", DY_CR: "8|76:108", TT_CR: "25|100:600", other: "150|0:600" }
   x_title: "diLep mass [GeV]"
   y_title: Events
-  use_log_y: True
+  use_log_y: False
   divide_by_bin_width: False
 
 ll_pt:
-  x_bins: "50|20:500"
+  x_bins: "25|0:500"
   x_title: "diLep pt [GeV]"
   y_title: Events
   use_log_y: True
@@ -461,7 +463,7 @@ ll_pt_gen:
   divide_by_bin_width: False
 
 ll_dphi:
-  x_bins: "10|0:4.0"  # Since Δφ ranges from 0 to π
+  x_bins: "16|-3.2:3.2"
   # x_bins: [ 0.0, 0.32, 0.64, 0.96, 1.28, 1.6, 1.92, 2.24, 2.56, 2.88, 3.14 ]
   x_title: "dPhi between lepton 1 and lepton 2"
   y_title: "Events"
@@ -471,18 +473,18 @@ ll_dphi:
 ########## bb BEGIN ##########
 
 bb_pt:
-  x_bins: "50|20:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 700, 800, 1000 ]
   x_title: bb pt [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 bb_mass:
-  x_bins: "50|0:500"
+  x_bins: [ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 350, 400, 500, 600, 800 ]
   x_title: "m(bb) [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 bb_mass_PNetRegPtRawCorr:
   x_bins: "100|0:300"
@@ -492,21 +494,21 @@ bb_mass_PNetRegPtRawCorr:
   divide_by_bin_width: False
 
 bb_mass_PNetRegPtRawCorr_PNetRegPtRawCorrNeutrino:
-  x_bins: "100|0:300"
+  x_bins: [ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 350, 400, 500, 600, 800, 1000 ]
   x_title: "m(bb), PNet reg.+#nu [GeV]"
+  y_title: "Events / GeV"
+  use_log_y: False
+  divide_by_bin_width: True
+
+bb_CosTheta:
+  x_bins: "20|-1:1"
+  x_title: CosTheta (bb)
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
-bb_CosTheta:
-  x_bins: "10|0.0:1.0"
-  x_title: CosTheta (bb)
-  y_title: Events
-  use_log_y: True
-  divide_by_bin_width: False
-
 bb_dphi:
-  x_bins: "10|0:4.0"
+  x_bins: "16|-3.2:3.2"
   x_title: "dPhi between bjet 1 and bjet 2"
   y_title: "Events"
   use_log_y: False
@@ -536,11 +538,11 @@ bb_btag_product:
 ########## WW BEGIN ##########
 
 WW_pt:
-  x_bins: "50|20:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 700, 800, 1000 ]
   x_title: WW pt [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 WW_ptToE:
   x_bins: "20|0.0:1.0"
@@ -559,27 +561,27 @@ hadT_constituentPtFrac:
   divide_by_bin_width: False
 
 hadT_mass:
-  x_bins: "100|0:300"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 500, 600, 800, 1000, 1500 ]
   x_title: hadronic top mass [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 hadT_pt:
-  x_bins: "50|20:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 700, 800, 1000 ]
   x_title: hadronic top pt [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 ########## hadW BEGIN ##########
 
 hadW_mass:
-  x_bins: "100|0:300"
+  x_bins: [ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 350, 400, 500, 700, 1000 ]
   x_title: hadronic W mass [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 ########## lepT BEGIN ##########
 
@@ -591,25 +593,25 @@ lepT_constituentPtFrac:
   divide_by_bin_width: False
 
 lepT_mass:
-  x_bins: "100|0:300"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 500, 600, 800, 1000, 1200 ]
   x_title: leptonic top mass [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 lepT_mT:
-  x_bins: "100|0:200"
+  x_bins: [ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 300, 350, 400, 500, 700 ]
   x_title: leptonic top MT [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 lepT_pt:
-  x_bins: "50|20:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 700, 800, 1000 ]
   x_title: leptonic top pt [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 ########## MT BEGIN ##########
 
@@ -621,39 +623,39 @@ mT_fix:
   divide_by_bin_width: False
 
 MT:
-  x_bins: "25|0:200"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 450, 500, 600 ]
   x_title: "MT [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 total_MT:
-  x_bins: "100|0:200"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 450, 500, 600 ]
   x_title: "MT total [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 ll_met_MT_WithMass:
-  x_bins: "25|0:200"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 450, 500, 600, 700 ]
   x_title: "ll met MT with mass [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 lep1_MT:
-  x_bins: "100|0:200"
+  x_bins: [ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 300, 350, 400, 500, 700 ]
   x_title: "MT lep1 [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 lep2_MT:
-  x_bins: "100|0:200"
+  x_bins: [ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 300, 400 ]
   x_title: "MT lep2 [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 MT2:
   x_bins: "100|0:500"
@@ -663,81 +665,81 @@ MT2:
   divide_by_bin_width: False
 
 MT2_ll:
-  x_bins: "100|0:500"
+  x_bins: "25|0:250"
   x_title: "MT2 ll [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 MT2_bb:
-  x_bins: "100|0:500"
+  x_bins: "30|50:350"
   x_title: "MT2 bb [GeV]"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 MT2_blbl1:
-  x_bins: "50|0:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 800 ]
   x_title: "MT2 blbl1 [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 MT2_blbl2:
-  x_bins: "50|0:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 800 ]
   x_title: "MT2 blbl2 [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 MT2_blbl_min:
-  x_bins: "100|0:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600 ]
   x_title: "MT2 blbl minimum [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 MT2_blbl_max:
-  x_bins: "100|0:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 800 ]
   x_title: "MT2 blbl maximum [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 MT2_blbl_dR:
-  x_bins: "100|0:500"
+  x_bins: [ 0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 600, 700 ]
   x_title: "MT2 blbl (min dR pairing) [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 MT2_blbl1_delta_phi:
-  x_bins: "10|0:4.0"
+  x_bins: "16|-3.2:3.2"
   x_title: MT2 blbl1 delta phi
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 MT2_blbl2_delta_phi:
-  x_bins: "10|0:4.0"
+  x_bins: "16|-3.2:3.2"
   x_title: MT2 blbl2 delta phi
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 MT2_blbl1_ptratio:
-  x_bins: "50|0:3"
+  x_bins: [ 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.5, 3, 4, 5, 7, 10, 15, 20 ]
   x_title: MT2 blbl1 pt ratio
-  y_title: Events
+  y_title: "Events / bin width"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 MT2_blbl2_ptratio:
-  x_bins: "50|0:3"
+  x_bins: [ 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.5, 3, 4, 5, 7, 10, 15, 20 ]
   x_title: MT2 blbl2 pt ratio
-  y_title: Events
+  y_title: "Events / bin width"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 MT2_blbl1_nu1_ptfrac:
   x_bins: "50|0:1"
@@ -812,25 +814,25 @@ bb_dR:
   divide_by_bin_width: False
 
 ll_bb_dR:
-  x_bins: "25|0:5.0"
+  x_bins: [ 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4, 4.2, 4.4, 4.6, 4.8, 5, 5.5, 6, 7, 8 ]
   x_title: "dR between dilepton and dibjet system"
-  y_title: "Events"
+  y_title: "Events / bin width"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 ll_jj_dR:
-  x_bins: "25|0:5.0"
+  x_bins: "30|0:6"
   x_title: "dR between dilepton and dijet system"
   y_title: "Events"
   use_log_y: False
   divide_by_bin_width: False
 
 Hbb_lepWfromH_dR:
-  x_bins: "25|0:5.0"
+  x_bins: [ 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4, 4.2, 4.4, 4.6, 4.8, 5, 5.5, 6, 7, 8 ]
   x_title: "dR between W and Hbb system"
-  y_title: "Events"
+  y_title: "Events / bin width"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 lep1_bjets_minDr:
   x_bins: "25|0:5.0"
@@ -861,16 +863,16 @@ lb_centrality:
   divide_by_bin_width: False
 
 MET_over_sqrt_HT:
-  x_bins: "25|0:10.0"
+  x_bins: [ 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 14, 16, 20, 25 ]
   x_title: "PuppiMET pT / sqrt(HT)"
-  y_title: "Events"
+  y_title: "Events / bin width"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 ########## dPhi BEGIN ##########
 
 met_ll_dphi:
-  x_bins: "10|0:4.0"  # Δφ between MET and dilepton (usually in range [0, π])
+  x_bins: "16|-3.2:3.2"
   # x_bins: [ 0.0, 0.348, 0.696, 1.044, 1.392, 1.74, 2.088, 2.436, 2.784, 3.14 ]
   x_title: "dPhi between MET and dilepton system"
   y_title: "Events"
@@ -878,7 +880,7 @@ met_ll_dphi:
   divide_by_bin_width: False
 
 met_bb_dphi:
-  x_bins: "10|0:4.0"  # Δφ between MET and dibjet system (typically between 0 and π)
+  x_bins: "16|-3.2:3.2"
   # x_bins: [ 0.0, 0.348, 0.696, 1.044, 1.392, 1.74, 2.088, 2.436, 2.784, 3.14 ]
   x_title: "dPhi between MET and dibjet system"
   y_title: "Events"
@@ -909,22 +911,22 @@ Lep1Lep2Jet1Jet2_mass:
   divide_by_bin_width: False
 
 bbllmet_mass:
-  x_bins: "50|0:1000"
+  x_bins: [ 0, 40, 80, 120, 160, 200, 240, 280, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760, 800, 840, 880, 920, 960, 1000, 1200, 1500 ]
   x_title: "m(bbllmet) [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 Njets:
   x_bins: "10|0:10"
-  x_title: Njets
+  x_title: "Number of selected AK4 jets"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
 
 nJet:
-  x_bins: "10|0:10"
-  x_title: nJet (raw?)
+  x_bins: "14|0:14"
+  x_title: "Number of AK4 jets (NanoAOD, before selection)"
   y_title: Events
   use_log_y: False
   divide_by_bin_width: False
@@ -937,18 +939,18 @@ nBTaggedJets:
   divide_by_bin_width: False
 
 HT:
-  x_bins: "100|40:1000"
+  x_bins: [ 40, 80, 120, 160, 200, 240, 280, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760, 800, 840, 880, 920, 960, 1000, 1100, 1250, 1500, 2000 ]
   x_title: HT [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 HT_total:
-  x_bins: "25|40:1000"
+  x_bins: [ 40, 80, 120, 160, 200, 240, 280, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760, 800, 840, 880, 920, 960, 1000, 1100, 1250, 1500, 2000, 2500 ]
   x_title: HT Total [GeV]
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 ll_bb_pt_ratio:
   x_bins: "50|0:5.0"
@@ -981,11 +983,11 @@ DeepHME_mass:
   blind: True
 
 DeepHME_mass_error:
-  x_bins: "100|0:1000"
-  x_title: "Single Lepton Deep HME Mass Error [GeV]"
-  y_title: "Events"
+  x_bins: [ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 350, 400, 500 ]
+  x_title: "DeepHME mass error [GeV]"
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 DeepHME_Hbb_px:
   x_bins: "100|-1000:1000"
@@ -2560,17 +2562,53 @@ TwoStageDNN_M250_binary:
     SR_SL_Fakeable_HMESBH2_m250: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m250: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m250: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m250: [ ]
     CR_SL_DY_HMESub_m250: [ ]
+    CR_SL_DY_HMESBH1_m250: [ ]
+    CR_SL_DY_HMESBH2_m250: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m250: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m250: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m250: [ ]
     CR_SL_H_HMESub_m250: [ ]
+    CR_SL_H_HMESBH1_m250: [ ]
+    CR_SL_H_HMESBH2_m250: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m250: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m250: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m250: [ ]
     CR_SL_ST_HMESub_m250: [ ]
+    CR_SL_ST_HMESBH1_m250: [ ]
+    CR_SL_ST_HMESBH2_m250: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m250: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m250: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m250: [ ]
     CR_SL_TT_HMESub_m250: [ ]
+    CR_SL_TT_HMESBH1_m250: [ ]
+    CR_SL_TT_HMESBH2_m250: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m250: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m250: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m250: [ ]
     CR_SL_VV_HMESub_m250: [ ]
+    CR_SL_VV_HMESBH1_m250: [ ]
+    CR_SL_VV_HMESBH2_m250: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m250: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m250: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m250: [ ]
     CR_SL_WJets_HMESub_m250: [ ]
+    CR_SL_WJets_HMESBH1_m250: [ ]
+    CR_SL_WJets_HMESBH2_m250: [ ]
     other: [ -6.5, 23.5 ]
 
 TwoStageDNN_M260_binary:
@@ -2602,17 +2640,53 @@ TwoStageDNN_M260_binary:
     SR_SL_Fakeable_HMESBH2_m260: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m260: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m260: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m260: [ ]
     CR_SL_DY_HMESub_m260: [ ]
+    CR_SL_DY_HMESBH1_m260: [ ]
+    CR_SL_DY_HMESBH2_m260: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m260: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m260: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m260: [ ]
     CR_SL_H_HMESub_m260: [ ]
+    CR_SL_H_HMESBH1_m260: [ ]
+    CR_SL_H_HMESBH2_m260: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m260: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m260: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m260: [ ]
     CR_SL_ST_HMESub_m260: [ ]
+    CR_SL_ST_HMESBH1_m260: [ ]
+    CR_SL_ST_HMESBH2_m260: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m260: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m260: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m260: [ ]
     CR_SL_TT_HMESub_m260: [ ]
+    CR_SL_TT_HMESBH1_m260: [ ]
+    CR_SL_TT_HMESBH2_m260: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m260: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m260: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m260: [ ]
     CR_SL_VV_HMESub_m260: [ ]
+    CR_SL_VV_HMESBH1_m260: [ ]
+    CR_SL_VV_HMESBH2_m260: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m260: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m260: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m260: [ ]
     CR_SL_WJets_HMESub_m260: [ ]
+    CR_SL_WJets_HMESBH1_m260: [ ]
+    CR_SL_WJets_HMESBH2_m260: [ ]
     other: [ -23.5, 23.5 ]
 
 TwoStageDNN_M270_binary:
@@ -2644,17 +2718,53 @@ TwoStageDNN_M270_binary:
     SR_SL_Fakeable_HMESBH2_m270: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m270: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m270: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m270: [ ]
     CR_SL_DY_HMESub_m270: [ ]
+    CR_SL_DY_HMESBH1_m270: [ ]
+    CR_SL_DY_HMESBH2_m270: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m270: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m270: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m270: [ ]
     CR_SL_H_HMESub_m270: [ ]
+    CR_SL_H_HMESBH1_m270: [ ]
+    CR_SL_H_HMESBH2_m270: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m270: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m270: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m270: [ ]
     CR_SL_ST_HMESub_m270: [ ]
+    CR_SL_ST_HMESBH1_m270: [ ]
+    CR_SL_ST_HMESBH2_m270: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m270: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m270: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m270: [ ]
     CR_SL_TT_HMESub_m270: [ ]
+    CR_SL_TT_HMESBH1_m270: [ ]
+    CR_SL_TT_HMESBH2_m270: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m270: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m270: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m270: [ ]
     CR_SL_VV_HMESub_m270: [ ]
+    CR_SL_VV_HMESBH1_m270: [ ]
+    CR_SL_VV_HMESBH2_m270: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m270: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m270: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m270: [ ]
     CR_SL_WJets_HMESub_m270: [ ]
+    CR_SL_WJets_HMESBH1_m270: [ ]
+    CR_SL_WJets_HMESBH2_m270: [ ]
     other: [ -8.0, 23.5 ]
 
 TwoStageDNN_M280_binary:
@@ -2686,17 +2796,53 @@ TwoStageDNN_M280_binary:
     SR_SL_Fakeable_HMESBH2_m280: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m280: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m280: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m280: [ ]
     CR_SL_DY_HMESub_m280: [ ]
+    CR_SL_DY_HMESBH1_m280: [ ]
+    CR_SL_DY_HMESBH2_m280: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m280: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m280: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m280: [ ]
     CR_SL_H_HMESub_m280: [ ]
+    CR_SL_H_HMESBH1_m280: [ ]
+    CR_SL_H_HMESBH2_m280: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m280: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m280: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m280: [ ]
     CR_SL_ST_HMESub_m280: [ ]
+    CR_SL_ST_HMESBH1_m280: [ ]
+    CR_SL_ST_HMESBH2_m280: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m280: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m280: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m280: [ ]
     CR_SL_TT_HMESub_m280: [ ]
+    CR_SL_TT_HMESBH1_m280: [ ]
+    CR_SL_TT_HMESBH2_m280: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m280: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m280: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m280: [ ]
     CR_SL_VV_HMESub_m280: [ ]
+    CR_SL_VV_HMESBH1_m280: [ ]
+    CR_SL_VV_HMESBH2_m280: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m280: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m280: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m280: [ ]
     CR_SL_WJets_HMESub_m280: [ ]
+    CR_SL_WJets_HMESBH1_m280: [ ]
+    CR_SL_WJets_HMESBH2_m280: [ ]
     other: [ -5.5, 23.5 ]
 
 TwoStageDNN_M300_binary:
@@ -2711,10 +2857,6 @@ TwoStageDNN_M300_binary:
       e: { res2b: [ -3.0, 23.5 ], recovery: [ -1.5, 23.5 ], boosted: [ -2.0, 23.5 ], other: [ -3.0, 23.5 ] }
       mu: { res2b: [ -2.5, 23.5 ], recovery: [ -1.5, 23.5 ], boosted: [ 0.0, 23.5 ], other: [ -2.5, 23.5 ] }
       other: [ -3.0, 23.5 ]
-    SR_SL_HMESBL1_m300:
-      e: { res2b: [ ], recovery: [ ], boosted: [ 0.0, 23.5 ], other: [ 0.0, 23.5 ] }
-      mu: { res2b: [ ], recovery: [ ], boosted: [ 0.5, 23.5 ], other: [ 0.5, 23.5 ] }
-      other: [ 0.0, 23.5 ]
     SR_SL_HMESBH1_m300:
       e: { res2b: [ -4.0, 23.5 ], recovery: [ ], boosted: [ -7.5, 23.5 ], other: [ -7.5, 23.5 ] }
       mu: { res2b: [ -3.5, 23.5 ], recovery: [ ], boosted: [ ], other: [ -3.5, 23.5 ] }
@@ -2728,22 +2870,57 @@ TwoStageDNN_M300_binary:
       mu: { res2b: [ -5.5, 23.5 ], recovery: [ -2.0, 23.5 ], boosted: [ -4.0, 23.5 ], other: [ -5.5, 23.5 ] }
       other: [ -7.5, 23.5 ]
     SR_SL_Fakeable_HMESub_m300: [ ]
-    SR_SL_Fakeable_HMESBL1_m300: [ ]
     SR_SL_Fakeable_HMESBH1_m300: [ ]
     SR_SL_Fakeable_HMESBH2_m300: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m300: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m300: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m300: [ ]
     CR_SL_DY_HMESub_m300: [ ]
+    CR_SL_DY_HMESBH1_m300: [ ]
+    CR_SL_DY_HMESBH2_m300: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m300: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m300: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m300: [ ]
     CR_SL_H_HMESub_m300: [ ]
+    CR_SL_H_HMESBH1_m300: [ ]
+    CR_SL_H_HMESBH2_m300: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m300: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m300: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m300: [ ]
     CR_SL_ST_HMESub_m300: [ ]
+    CR_SL_ST_HMESBH1_m300: [ ]
+    CR_SL_ST_HMESBH2_m300: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m300: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m300: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m300: [ ]
     CR_SL_TT_HMESub_m300: [ ]
+    CR_SL_TT_HMESBH1_m300: [ ]
+    CR_SL_TT_HMESBH2_m300: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m300: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m300: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m300: [ ]
     CR_SL_VV_HMESub_m300: [ ]
+    CR_SL_VV_HMESBH1_m300: [ ]
+    CR_SL_VV_HMESBH2_m300: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m300: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m300: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m300: [ ]
     CR_SL_WJets_HMESub_m300: [ ]
+    CR_SL_WJets_HMESBH1_m300: [ ]
+    CR_SL_WJets_HMESBH2_m300: [ ]
     other: [ -3.0, 23.5 ]
 
 TwoStageDNN_M320_binary:
@@ -2758,10 +2935,6 @@ TwoStageDNN_M320_binary:
       e: { res2b: [ -2.5, 23.5 ], recovery: [ -2.0, 23.5 ], boosted: [ -1.0, 23.5 ], other: [ -2.5, 23.5 ] }
       mu: { res2b: [ -2.5, 23.5 ], recovery: [ -2.0, 23.5 ], boosted: [ 0.0, 23.5 ], other: [ -2.5, 23.5 ] }
       other: [ -2.5, 23.5 ]
-    SR_SL_HMESBL1_m320:
-      e: { res2b: [ -4.5, 23.5 ], recovery: [ ], boosted: [ -0.5, 23.5 ], other: [ -4.5, 23.5 ] }
-      mu: { res2b: [ -4.0, 23.5 ], recovery: [ ], boosted: [ ], other: [ -4.0, 23.5 ] }
-      other: [ -4.5, 23.5 ]
     SR_SL_HMESBH1_m320:
       e: { res2b: [ -3.0, 23.5 ], recovery: [ ], boosted: [ ], other: [ -3.0, 23.5 ] }
       mu: { res2b: [ -3.0, 23.5 ], recovery: [ ], boosted: [ ], other: [ -3.0, 23.5 ] }
@@ -2775,22 +2948,57 @@ TwoStageDNN_M320_binary:
       mu: { res2b: [ -3.5, 23.5 ], recovery: [ -2.0, 23.5 ], boosted: [ -0.5, 23.5 ], other: [ -3.5, 23.5 ] }
       other: [ -3.5, 23.5 ]
     SR_SL_Fakeable_HMESub_m320: [ ]
-    SR_SL_Fakeable_HMESBL1_m320: [ ]
     SR_SL_Fakeable_HMESBH1_m320: [ ]
     SR_SL_Fakeable_HMESBH2_m320: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m320: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m320: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m320: [ ]
     CR_SL_DY_HMESub_m320: [ ]
+    CR_SL_DY_HMESBH1_m320: [ ]
+    CR_SL_DY_HMESBH2_m320: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m320: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m320: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m320: [ ]
     CR_SL_H_HMESub_m320: [ ]
+    CR_SL_H_HMESBH1_m320: [ ]
+    CR_SL_H_HMESBH2_m320: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m320: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m320: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m320: [ ]
     CR_SL_ST_HMESub_m320: [ ]
+    CR_SL_ST_HMESBH1_m320: [ ]
+    CR_SL_ST_HMESBH2_m320: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m320: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m320: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m320: [ ]
     CR_SL_TT_HMESub_m320: [ ]
+    CR_SL_TT_HMESBH1_m320: [ ]
+    CR_SL_TT_HMESBH2_m320: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m320: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m320: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m320: [ ]
     CR_SL_VV_HMESub_m320: [ ]
+    CR_SL_VV_HMESBH1_m320: [ ]
+    CR_SL_VV_HMESBH2_m320: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m320: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m320: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m320: [ ]
     CR_SL_WJets_HMESub_m320: [ ]
+    CR_SL_WJets_HMESBH1_m320: [ ]
+    CR_SL_WJets_HMESBH2_m320: [ ]
     other: [ -2.5, 23.5 ]
 
 TwoStageDNN_M350_binary:
@@ -2827,17 +3035,65 @@ TwoStageDNN_M350_binary:
     SR_SL_Fakeable_HMESBH2_m350: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m350: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m350: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m350: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m350: [ ]
     CR_SL_DY_HMESub_m350: [ ]
+    CR_SL_DY_HMESBL1_m350: [ ]
+    CR_SL_DY_HMESBH1_m350: [ ]
+    CR_SL_DY_HMESBH2_m350: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m350: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m350: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m350: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m350: [ ]
     CR_SL_H_HMESub_m350: [ ]
+    CR_SL_H_HMESBL1_m350: [ ]
+    CR_SL_H_HMESBH1_m350: [ ]
+    CR_SL_H_HMESBH2_m350: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m350: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m350: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m350: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m350: [ ]
     CR_SL_ST_HMESub_m350: [ ]
+    CR_SL_ST_HMESBL1_m350: [ ]
+    CR_SL_ST_HMESBH1_m350: [ ]
+    CR_SL_ST_HMESBH2_m350: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m350: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m350: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m350: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m350: [ ]
     CR_SL_TT_HMESub_m350: [ ]
+    CR_SL_TT_HMESBL1_m350: [ ]
+    CR_SL_TT_HMESBH1_m350: [ ]
+    CR_SL_TT_HMESBH2_m350: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m350: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m350: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m350: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m350: [ ]
     CR_SL_VV_HMESub_m350: [ ]
+    CR_SL_VV_HMESBL1_m350: [ ]
+    CR_SL_VV_HMESBH1_m350: [ ]
+    CR_SL_VV_HMESBH2_m350: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m350: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m350: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m350: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m350: [ ]
     CR_SL_WJets_HMESub_m350: [ ]
+    CR_SL_WJets_HMESBL1_m350: [ ]
+    CR_SL_WJets_HMESBH1_m350: [ ]
+    CR_SL_WJets_HMESBH2_m350: [ ]
     other: [ -3.0, 23.5 ]
 
 TwoStageDNN_M360_binary:
@@ -2852,10 +3108,6 @@ TwoStageDNN_M360_binary:
       e: { res2b: [ -3.0, 23.5 ], recovery: [ -1.5, 23.5 ], boosted: [ -1.0, 23.5 ], other: [ -3.0, 23.5 ] }
       mu: { res2b: [ -3.0, 23.5 ], recovery: [ -1.0, 23.5 ], boosted: [ -1.5, 23.5 ], other: [ -3.0, 23.5 ] }
       other: [ -3.0, 23.5 ]
-    SR_SL_HMESBL2_m360:
-      e: { res2b: [ ], recovery: [ ], boosted: [ ], other: [ ] }
-      mu: { res2b: [ ], recovery: [ ], boosted: [ ], other: [ ] }
-      other: [ ]
     SR_SL_HMESBL1_m360:
       e: { res2b: [ -5.5, 23.5 ], recovery: [ ], boosted: [ -1.0, 23.5 ], other: [ -5.5, 23.5 ] }
       mu: { res2b: [ -5.0, 23.5 ], recovery: [ ], boosted: [ ], other: [ -5.0, 23.5 ] }
@@ -2873,23 +3125,70 @@ TwoStageDNN_M360_binary:
       mu: { res2b: [ -5.0, 23.5 ], recovery: [ -2.0, 23.5 ], boosted: [ -1.5, 23.5 ], other: [ -5.0, 23.5 ] }
       other: [ -5.0, 23.5 ]
     SR_SL_Fakeable_HMESub_m360: [ ]
-    SR_SL_Fakeable_HMESBL2_m360: [ ]
     SR_SL_Fakeable_HMESBL1_m360: [ ]
     SR_SL_Fakeable_HMESBH1_m360: [ ]
     SR_SL_Fakeable_HMESBH2_m360: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m360: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m360: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m360: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m360: [ ]
     CR_SL_DY_HMESub_m360: [ ]
+    CR_SL_DY_HMESBL1_m360: [ ]
+    CR_SL_DY_HMESBH1_m360: [ ]
+    CR_SL_DY_HMESBH2_m360: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m360: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m360: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m360: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m360: [ ]
     CR_SL_H_HMESub_m360: [ ]
+    CR_SL_H_HMESBL1_m360: [ ]
+    CR_SL_H_HMESBH1_m360: [ ]
+    CR_SL_H_HMESBH2_m360: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m360: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m360: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m360: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m360: [ ]
     CR_SL_ST_HMESub_m360: [ ]
+    CR_SL_ST_HMESBL1_m360: [ ]
+    CR_SL_ST_HMESBH1_m360: [ ]
+    CR_SL_ST_HMESBH2_m360: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m360: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m360: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m360: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m360: [ ]
     CR_SL_TT_HMESub_m360: [ ]
+    CR_SL_TT_HMESBL1_m360: [ ]
+    CR_SL_TT_HMESBH1_m360: [ ]
+    CR_SL_TT_HMESBH2_m360: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m360: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m360: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m360: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m360: [ ]
     CR_SL_VV_HMESub_m360: [ ]
+    CR_SL_VV_HMESBL1_m360: [ ]
+    CR_SL_VV_HMESBH1_m360: [ ]
+    CR_SL_VV_HMESBH2_m360: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m360: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m360: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m360: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m360: [ ]
     CR_SL_WJets_HMESub_m360: [ ]
+    CR_SL_WJets_HMESBL1_m360: [ ]
+    CR_SL_WJets_HMESBH1_m360: [ ]
+    CR_SL_WJets_HMESBH2_m360: [ ]
     other: [ -3.0, 23.5 ]
 
 TwoStageDNN_M400_binary:
@@ -2931,17 +3230,77 @@ TwoStageDNN_M400_binary:
     SR_SL_Fakeable_HMESBH2_m400: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m400: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m400: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m400: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m400: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m400: [ ]
     CR_SL_DY_HMESub_m400: [ ]
+    CR_SL_DY_HMESBL2_m400: [ ]
+    CR_SL_DY_HMESBL1_m400: [ ]
+    CR_SL_DY_HMESBH1_m400: [ ]
+    CR_SL_DY_HMESBH2_m400: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m400: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m400: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m400: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m400: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m400: [ ]
     CR_SL_H_HMESub_m400: [ ]
+    CR_SL_H_HMESBL2_m400: [ ]
+    CR_SL_H_HMESBL1_m400: [ ]
+    CR_SL_H_HMESBH1_m400: [ ]
+    CR_SL_H_HMESBH2_m400: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m400: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m400: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m400: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m400: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m400: [ ]
     CR_SL_ST_HMESub_m400: [ ]
+    CR_SL_ST_HMESBL2_m400: [ ]
+    CR_SL_ST_HMESBL1_m400: [ ]
+    CR_SL_ST_HMESBH1_m400: [ ]
+    CR_SL_ST_HMESBH2_m400: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m400: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m400: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m400: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m400: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m400: [ ]
     CR_SL_TT_HMESub_m400: [ ]
+    CR_SL_TT_HMESBL2_m400: [ ]
+    CR_SL_TT_HMESBL1_m400: [ ]
+    CR_SL_TT_HMESBH1_m400: [ ]
+    CR_SL_TT_HMESBH2_m400: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m400: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m400: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m400: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m400: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m400: [ ]
     CR_SL_VV_HMESub_m400: [ ]
+    CR_SL_VV_HMESBL2_m400: [ ]
+    CR_SL_VV_HMESBL1_m400: [ ]
+    CR_SL_VV_HMESBH1_m400: [ ]
+    CR_SL_VV_HMESBH2_m400: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m400: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m400: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m400: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m400: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m400: [ ]
     CR_SL_WJets_HMESub_m400: [ ]
+    CR_SL_WJets_HMESBL2_m400: [ ]
+    CR_SL_WJets_HMESBL1_m400: [ ]
+    CR_SL_WJets_HMESBH1_m400: [ ]
+    CR_SL_WJets_HMESBH2_m400: [ ]
     other: [ -2.5, 23.5 ]
 
 TwoStageDNN_M450_binary:
@@ -2983,17 +3342,77 @@ TwoStageDNN_M450_binary:
     SR_SL_Fakeable_HMESBH2_m450: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m450: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m450: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m450: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m450: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m450: [ ]
     CR_SL_DY_HMESub_m450: [ ]
+    CR_SL_DY_HMESBL2_m450: [ ]
+    CR_SL_DY_HMESBL1_m450: [ ]
+    CR_SL_DY_HMESBH1_m450: [ ]
+    CR_SL_DY_HMESBH2_m450: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m450: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m450: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m450: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m450: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m450: [ ]
     CR_SL_H_HMESub_m450: [ ]
+    CR_SL_H_HMESBL2_m450: [ ]
+    CR_SL_H_HMESBL1_m450: [ ]
+    CR_SL_H_HMESBH1_m450: [ ]
+    CR_SL_H_HMESBH2_m450: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m450: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m450: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m450: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m450: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m450: [ ]
     CR_SL_ST_HMESub_m450: [ ]
+    CR_SL_ST_HMESBL2_m450: [ ]
+    CR_SL_ST_HMESBL1_m450: [ ]
+    CR_SL_ST_HMESBH1_m450: [ ]
+    CR_SL_ST_HMESBH2_m450: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m450: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m450: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m450: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m450: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m450: [ ]
     CR_SL_TT_HMESub_m450: [ ]
+    CR_SL_TT_HMESBL2_m450: [ ]
+    CR_SL_TT_HMESBL1_m450: [ ]
+    CR_SL_TT_HMESBH1_m450: [ ]
+    CR_SL_TT_HMESBH2_m450: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m450: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m450: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m450: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m450: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m450: [ ]
     CR_SL_VV_HMESub_m450: [ ]
+    CR_SL_VV_HMESBL2_m450: [ ]
+    CR_SL_VV_HMESBL1_m450: [ ]
+    CR_SL_VV_HMESBH1_m450: [ ]
+    CR_SL_VV_HMESBH2_m450: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m450: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m450: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m450: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m450: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m450: [ ]
     CR_SL_WJets_HMESub_m450: [ ]
+    CR_SL_WJets_HMESBL2_m450: [ ]
+    CR_SL_WJets_HMESBL1_m450: [ ]
+    CR_SL_WJets_HMESBH1_m450: [ ]
+    CR_SL_WJets_HMESBH2_m450: [ ]
     other: [ -2.0, 23.5 ]
 
 TwoStageDNN_M500_binary:
@@ -3035,17 +3454,77 @@ TwoStageDNN_M500_binary:
     SR_SL_Fakeable_HMESBH2_m500: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m500: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m500: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m500: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m500: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m500: [ ]
     CR_SL_DY_HMESub_m500: [ ]
+    CR_SL_DY_HMESBL2_m500: [ ]
+    CR_SL_DY_HMESBL1_m500: [ ]
+    CR_SL_DY_HMESBH1_m500: [ ]
+    CR_SL_DY_HMESBH2_m500: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m500: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m500: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m500: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m500: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m500: [ ]
     CR_SL_H_HMESub_m500: [ ]
+    CR_SL_H_HMESBL2_m500: [ ]
+    CR_SL_H_HMESBL1_m500: [ ]
+    CR_SL_H_HMESBH1_m500: [ ]
+    CR_SL_H_HMESBH2_m500: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m500: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m500: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m500: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m500: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m500: [ ]
     CR_SL_ST_HMESub_m500: [ ]
+    CR_SL_ST_HMESBL2_m500: [ ]
+    CR_SL_ST_HMESBL1_m500: [ ]
+    CR_SL_ST_HMESBH1_m500: [ ]
+    CR_SL_ST_HMESBH2_m500: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m500: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m500: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m500: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m500: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m500: [ ]
     CR_SL_TT_HMESub_m500: [ ]
+    CR_SL_TT_HMESBL2_m500: [ ]
+    CR_SL_TT_HMESBL1_m500: [ ]
+    CR_SL_TT_HMESBH1_m500: [ ]
+    CR_SL_TT_HMESBH2_m500: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m500: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m500: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m500: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m500: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m500: [ ]
     CR_SL_VV_HMESub_m500: [ ]
+    CR_SL_VV_HMESBL2_m500: [ ]
+    CR_SL_VV_HMESBL1_m500: [ ]
+    CR_SL_VV_HMESBH1_m500: [ ]
+    CR_SL_VV_HMESBH2_m500: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m500: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m500: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m500: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m500: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m500: [ ]
     CR_SL_WJets_HMESub_m500: [ ]
+    CR_SL_WJets_HMESBL2_m500: [ ]
+    CR_SL_WJets_HMESBL1_m500: [ ]
+    CR_SL_WJets_HMESBH1_m500: [ ]
+    CR_SL_WJets_HMESBH2_m500: [ ]
     other: [ -0.5, 23.5 ]
 
 TwoStageDNN_M550_binary:
@@ -3087,17 +3566,77 @@ TwoStageDNN_M550_binary:
     SR_SL_Fakeable_HMESBH2_m550: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m550: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m550: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m550: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m550: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m550: [ ]
     CR_SL_DY_HMESub_m550: [ ]
+    CR_SL_DY_HMESBL2_m550: [ ]
+    CR_SL_DY_HMESBL1_m550: [ ]
+    CR_SL_DY_HMESBH1_m550: [ ]
+    CR_SL_DY_HMESBH2_m550: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m550: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m550: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m550: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m550: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m550: [ ]
     CR_SL_H_HMESub_m550: [ ]
+    CR_SL_H_HMESBL2_m550: [ ]
+    CR_SL_H_HMESBL1_m550: [ ]
+    CR_SL_H_HMESBH1_m550: [ ]
+    CR_SL_H_HMESBH2_m550: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m550: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m550: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m550: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m550: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m550: [ ]
     CR_SL_ST_HMESub_m550: [ ]
+    CR_SL_ST_HMESBL2_m550: [ ]
+    CR_SL_ST_HMESBL1_m550: [ ]
+    CR_SL_ST_HMESBH1_m550: [ ]
+    CR_SL_ST_HMESBH2_m550: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m550: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m550: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m550: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m550: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m550: [ ]
     CR_SL_TT_HMESub_m550: [ ]
+    CR_SL_TT_HMESBL2_m550: [ ]
+    CR_SL_TT_HMESBL1_m550: [ ]
+    CR_SL_TT_HMESBH1_m550: [ ]
+    CR_SL_TT_HMESBH2_m550: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m550: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m550: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m550: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m550: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m550: [ ]
     CR_SL_VV_HMESub_m550: [ ]
+    CR_SL_VV_HMESBL2_m550: [ ]
+    CR_SL_VV_HMESBL1_m550: [ ]
+    CR_SL_VV_HMESBH1_m550: [ ]
+    CR_SL_VV_HMESBH2_m550: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m550: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m550: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m550: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m550: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m550: [ ]
     CR_SL_WJets_HMESub_m550: [ ]
+    CR_SL_WJets_HMESBL2_m550: [ ]
+    CR_SL_WJets_HMESBL1_m550: [ ]
+    CR_SL_WJets_HMESBH1_m550: [ ]
+    CR_SL_WJets_HMESBH2_m550: [ ]
     other: [ 0.5, 23.5 ]
 
 TwoStageDNN_M600_binary:
@@ -3139,17 +3678,77 @@ TwoStageDNN_M600_binary:
     SR_SL_Fakeable_HMESBH2_m600: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m600: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m600: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m600: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m600: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m600: [ ]
     CR_SL_DY_HMESub_m600: [ ]
+    CR_SL_DY_HMESBL2_m600: [ ]
+    CR_SL_DY_HMESBL1_m600: [ ]
+    CR_SL_DY_HMESBH1_m600: [ ]
+    CR_SL_DY_HMESBH2_m600: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m600: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m600: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m600: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m600: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m600: [ ]
     CR_SL_H_HMESub_m600: [ ]
+    CR_SL_H_HMESBL2_m600: [ ]
+    CR_SL_H_HMESBL1_m600: [ ]
+    CR_SL_H_HMESBH1_m600: [ ]
+    CR_SL_H_HMESBH2_m600: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m600: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m600: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m600: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m600: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m600: [ ]
     CR_SL_ST_HMESub_m600: [ ]
+    CR_SL_ST_HMESBL2_m600: [ ]
+    CR_SL_ST_HMESBL1_m600: [ ]
+    CR_SL_ST_HMESBH1_m600: [ ]
+    CR_SL_ST_HMESBH2_m600: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m600: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m600: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m600: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m600: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m600: [ ]
     CR_SL_TT_HMESub_m600: [ ]
+    CR_SL_TT_HMESBL2_m600: [ ]
+    CR_SL_TT_HMESBL1_m600: [ ]
+    CR_SL_TT_HMESBH1_m600: [ ]
+    CR_SL_TT_HMESBH2_m600: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m600: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m600: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m600: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m600: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m600: [ ]
     CR_SL_VV_HMESub_m600: [ ]
+    CR_SL_VV_HMESBL2_m600: [ ]
+    CR_SL_VV_HMESBL1_m600: [ ]
+    CR_SL_VV_HMESBH1_m600: [ ]
+    CR_SL_VV_HMESBH2_m600: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m600: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m600: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m600: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m600: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m600: [ ]
     CR_SL_WJets_HMESub_m600: [ ]
+    CR_SL_WJets_HMESBL2_m600: [ ]
+    CR_SL_WJets_HMESBL1_m600: [ ]
+    CR_SL_WJets_HMESBH1_m600: [ ]
+    CR_SL_WJets_HMESBH2_m600: [ ]
     other: [ 1.0, 23.5 ]
 
 TwoStageDNN_M650_binary:
@@ -3191,17 +3790,77 @@ TwoStageDNN_M650_binary:
     SR_SL_Fakeable_HMESBH2_m650: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m650: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m650: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m650: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m650: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m650: [ ]
     CR_SL_DY_HMESub_m650: [ ]
+    CR_SL_DY_HMESBL2_m650: [ ]
+    CR_SL_DY_HMESBL1_m650: [ ]
+    CR_SL_DY_HMESBH1_m650: [ ]
+    CR_SL_DY_HMESBH2_m650: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m650: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m650: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m650: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m650: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m650: [ ]
     CR_SL_H_HMESub_m650: [ ]
+    CR_SL_H_HMESBL2_m650: [ ]
+    CR_SL_H_HMESBL1_m650: [ ]
+    CR_SL_H_HMESBH1_m650: [ ]
+    CR_SL_H_HMESBH2_m650: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m650: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m650: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m650: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m650: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m650: [ ]
     CR_SL_ST_HMESub_m650: [ ]
+    CR_SL_ST_HMESBL2_m650: [ ]
+    CR_SL_ST_HMESBL1_m650: [ ]
+    CR_SL_ST_HMESBH1_m650: [ ]
+    CR_SL_ST_HMESBH2_m650: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m650: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m650: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m650: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m650: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m650: [ ]
     CR_SL_TT_HMESub_m650: [ ]
+    CR_SL_TT_HMESBL2_m650: [ ]
+    CR_SL_TT_HMESBL1_m650: [ ]
+    CR_SL_TT_HMESBH1_m650: [ ]
+    CR_SL_TT_HMESBH2_m650: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m650: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m650: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m650: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m650: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m650: [ ]
     CR_SL_VV_HMESub_m650: [ ]
+    CR_SL_VV_HMESBL2_m650: [ ]
+    CR_SL_VV_HMESBL1_m650: [ ]
+    CR_SL_VV_HMESBH1_m650: [ ]
+    CR_SL_VV_HMESBH2_m650: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m650: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m650: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m650: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m650: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m650: [ ]
     CR_SL_WJets_HMESub_m650: [ ]
+    CR_SL_WJets_HMESBL2_m650: [ ]
+    CR_SL_WJets_HMESBL1_m650: [ ]
+    CR_SL_WJets_HMESBH1_m650: [ ]
+    CR_SL_WJets_HMESBH2_m650: [ ]
     other: [ 1.0, 23.5 ]
 
 TwoStageDNN_M700_binary:
@@ -3243,17 +3902,77 @@ TwoStageDNN_M700_binary:
     SR_SL_Fakeable_HMESBH2_m700: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m700: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m700: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m700: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m700: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m700: [ ]
     CR_SL_DY_HMESub_m700: [ ]
+    CR_SL_DY_HMESBL2_m700: [ ]
+    CR_SL_DY_HMESBL1_m700: [ ]
+    CR_SL_DY_HMESBH1_m700: [ ]
+    CR_SL_DY_HMESBH2_m700: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m700: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m700: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m700: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m700: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m700: [ ]
     CR_SL_H_HMESub_m700: [ ]
+    CR_SL_H_HMESBL2_m700: [ ]
+    CR_SL_H_HMESBL1_m700: [ ]
+    CR_SL_H_HMESBH1_m700: [ ]
+    CR_SL_H_HMESBH2_m700: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m700: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m700: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m700: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m700: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m700: [ ]
     CR_SL_ST_HMESub_m700: [ ]
+    CR_SL_ST_HMESBL2_m700: [ ]
+    CR_SL_ST_HMESBL1_m700: [ ]
+    CR_SL_ST_HMESBH1_m700: [ ]
+    CR_SL_ST_HMESBH2_m700: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m700: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m700: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m700: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m700: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m700: [ ]
     CR_SL_TT_HMESub_m700: [ ]
+    CR_SL_TT_HMESBL2_m700: [ ]
+    CR_SL_TT_HMESBL1_m700: [ ]
+    CR_SL_TT_HMESBH1_m700: [ ]
+    CR_SL_TT_HMESBH2_m700: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m700: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m700: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m700: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m700: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m700: [ ]
     CR_SL_VV_HMESub_m700: [ ]
+    CR_SL_VV_HMESBL2_m700: [ ]
+    CR_SL_VV_HMESBL1_m700: [ ]
+    CR_SL_VV_HMESBH1_m700: [ ]
+    CR_SL_VV_HMESBH2_m700: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m700: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m700: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m700: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m700: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m700: [ ]
     CR_SL_WJets_HMESub_m700: [ ]
+    CR_SL_WJets_HMESBL2_m700: [ ]
+    CR_SL_WJets_HMESBL1_m700: [ ]
+    CR_SL_WJets_HMESBH1_m700: [ ]
+    CR_SL_WJets_HMESBH2_m700: [ ]
     other: [ 1.5, 23.5 ]
 
 TwoStageDNN_M750_binary:
@@ -3295,17 +4014,77 @@ TwoStageDNN_M750_binary:
     SR_SL_Fakeable_HMESBH2_m750: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m750: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m750: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m750: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m750: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m750: [ ]
     CR_SL_DY_HMESub_m750: [ ]
+    CR_SL_DY_HMESBL2_m750: [ ]
+    CR_SL_DY_HMESBL1_m750: [ ]
+    CR_SL_DY_HMESBH1_m750: [ ]
+    CR_SL_DY_HMESBH2_m750: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m750: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m750: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m750: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m750: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m750: [ ]
     CR_SL_H_HMESub_m750: [ ]
+    CR_SL_H_HMESBL2_m750: [ ]
+    CR_SL_H_HMESBL1_m750: [ ]
+    CR_SL_H_HMESBH1_m750: [ ]
+    CR_SL_H_HMESBH2_m750: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m750: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m750: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m750: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m750: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m750: [ ]
     CR_SL_ST_HMESub_m750: [ ]
+    CR_SL_ST_HMESBL2_m750: [ ]
+    CR_SL_ST_HMESBL1_m750: [ ]
+    CR_SL_ST_HMESBH1_m750: [ ]
+    CR_SL_ST_HMESBH2_m750: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m750: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m750: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m750: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m750: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m750: [ ]
     CR_SL_TT_HMESub_m750: [ ]
+    CR_SL_TT_HMESBL2_m750: [ ]
+    CR_SL_TT_HMESBL1_m750: [ ]
+    CR_SL_TT_HMESBH1_m750: [ ]
+    CR_SL_TT_HMESBH2_m750: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m750: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m750: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m750: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m750: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m750: [ ]
     CR_SL_VV_HMESub_m750: [ ]
+    CR_SL_VV_HMESBL2_m750: [ ]
+    CR_SL_VV_HMESBL1_m750: [ ]
+    CR_SL_VV_HMESBH1_m750: [ ]
+    CR_SL_VV_HMESBH2_m750: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m750: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m750: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m750: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m750: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m750: [ ]
     CR_SL_WJets_HMESub_m750: [ ]
+    CR_SL_WJets_HMESBL2_m750: [ ]
+    CR_SL_WJets_HMESBL1_m750: [ ]
+    CR_SL_WJets_HMESBH1_m750: [ ]
+    CR_SL_WJets_HMESBH2_m750: [ ]
     other: [ 1.5, 23.5 ]
 
 TwoStageDNN_M800_binary:
@@ -3347,17 +4126,77 @@ TwoStageDNN_M800_binary:
     SR_SL_Fakeable_HMESBH2_m800: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m800: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m800: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m800: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m800: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m800: [ ]
     CR_SL_DY_HMESub_m800: [ ]
+    CR_SL_DY_HMESBL2_m800: [ ]
+    CR_SL_DY_HMESBL1_m800: [ ]
+    CR_SL_DY_HMESBH1_m800: [ ]
+    CR_SL_DY_HMESBH2_m800: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m800: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m800: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m800: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m800: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m800: [ ]
     CR_SL_H_HMESub_m800: [ ]
+    CR_SL_H_HMESBL2_m800: [ ]
+    CR_SL_H_HMESBL1_m800: [ ]
+    CR_SL_H_HMESBH1_m800: [ ]
+    CR_SL_H_HMESBH2_m800: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m800: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m800: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m800: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m800: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m800: [ ]
     CR_SL_ST_HMESub_m800: [ ]
+    CR_SL_ST_HMESBL2_m800: [ ]
+    CR_SL_ST_HMESBL1_m800: [ ]
+    CR_SL_ST_HMESBH1_m800: [ ]
+    CR_SL_ST_HMESBH2_m800: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m800: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m800: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m800: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m800: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m800: [ ]
     CR_SL_TT_HMESub_m800: [ ]
+    CR_SL_TT_HMESBL2_m800: [ ]
+    CR_SL_TT_HMESBL1_m800: [ ]
+    CR_SL_TT_HMESBH1_m800: [ ]
+    CR_SL_TT_HMESBH2_m800: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m800: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m800: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m800: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m800: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m800: [ ]
     CR_SL_VV_HMESub_m800: [ ]
+    CR_SL_VV_HMESBL2_m800: [ ]
+    CR_SL_VV_HMESBL1_m800: [ ]
+    CR_SL_VV_HMESBH1_m800: [ ]
+    CR_SL_VV_HMESBH2_m800: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m800: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m800: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m800: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m800: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m800: [ ]
     CR_SL_WJets_HMESub_m800: [ ]
+    CR_SL_WJets_HMESBL2_m800: [ ]
+    CR_SL_WJets_HMESBL1_m800: [ ]
+    CR_SL_WJets_HMESBH1_m800: [ ]
+    CR_SL_WJets_HMESBH2_m800: [ ]
     other: [ 1.0, 23.5 ]
 
 TwoStageDNN_M850_binary:
@@ -3399,17 +4238,77 @@ TwoStageDNN_M850_binary:
     SR_SL_Fakeable_HMESBH2_m850: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m850: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m850: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m850: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m850: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m850: [ ]
     CR_SL_DY_HMESub_m850: [ ]
+    CR_SL_DY_HMESBL2_m850: [ ]
+    CR_SL_DY_HMESBL1_m850: [ ]
+    CR_SL_DY_HMESBH1_m850: [ ]
+    CR_SL_DY_HMESBH2_m850: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m850: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m850: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m850: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m850: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m850: [ ]
     CR_SL_H_HMESub_m850: [ ]
+    CR_SL_H_HMESBL2_m850: [ ]
+    CR_SL_H_HMESBL1_m850: [ ]
+    CR_SL_H_HMESBH1_m850: [ ]
+    CR_SL_H_HMESBH2_m850: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m850: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m850: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m850: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m850: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m850: [ ]
     CR_SL_ST_HMESub_m850: [ ]
+    CR_SL_ST_HMESBL2_m850: [ ]
+    CR_SL_ST_HMESBL1_m850: [ ]
+    CR_SL_ST_HMESBH1_m850: [ ]
+    CR_SL_ST_HMESBH2_m850: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m850: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m850: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m850: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m850: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m850: [ ]
     CR_SL_TT_HMESub_m850: [ ]
+    CR_SL_TT_HMESBL2_m850: [ ]
+    CR_SL_TT_HMESBL1_m850: [ ]
+    CR_SL_TT_HMESBH1_m850: [ ]
+    CR_SL_TT_HMESBH2_m850: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m850: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m850: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m850: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m850: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m850: [ ]
     CR_SL_VV_HMESub_m850: [ ]
+    CR_SL_VV_HMESBL2_m850: [ ]
+    CR_SL_VV_HMESBL1_m850: [ ]
+    CR_SL_VV_HMESBH1_m850: [ ]
+    CR_SL_VV_HMESBH2_m850: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m850: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m850: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m850: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m850: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m850: [ ]
     CR_SL_WJets_HMESub_m850: [ ]
+    CR_SL_WJets_HMESBL2_m850: [ ]
+    CR_SL_WJets_HMESBL1_m850: [ ]
+    CR_SL_WJets_HMESBH1_m850: [ ]
+    CR_SL_WJets_HMESBH2_m850: [ ]
     other: [ 1.0, 23.5 ]
 
 TwoStageDNN_M900_binary:
@@ -3451,17 +4350,77 @@ TwoStageDNN_M900_binary:
     SR_SL_Fakeable_HMESBH2_m900: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m900: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m900: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m900: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m900: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m900: [ ]
     CR_SL_DY_HMESub_m900: [ ]
+    CR_SL_DY_HMESBL2_m900: [ ]
+    CR_SL_DY_HMESBL1_m900: [ ]
+    CR_SL_DY_HMESBH1_m900: [ ]
+    CR_SL_DY_HMESBH2_m900: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m900: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m900: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m900: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m900: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m900: [ ]
     CR_SL_H_HMESub_m900: [ ]
+    CR_SL_H_HMESBL2_m900: [ ]
+    CR_SL_H_HMESBL1_m900: [ ]
+    CR_SL_H_HMESBH1_m900: [ ]
+    CR_SL_H_HMESBH2_m900: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m900: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m900: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m900: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m900: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m900: [ ]
     CR_SL_ST_HMESub_m900: [ ]
+    CR_SL_ST_HMESBL2_m900: [ ]
+    CR_SL_ST_HMESBL1_m900: [ ]
+    CR_SL_ST_HMESBH1_m900: [ ]
+    CR_SL_ST_HMESBH2_m900: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m900: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m900: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m900: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m900: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m900: [ ]
     CR_SL_TT_HMESub_m900: [ ]
+    CR_SL_TT_HMESBL2_m900: [ ]
+    CR_SL_TT_HMESBL1_m900: [ ]
+    CR_SL_TT_HMESBH1_m900: [ ]
+    CR_SL_TT_HMESBH2_m900: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m900: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m900: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m900: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m900: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m900: [ ]
     CR_SL_VV_HMESub_m900: [ ]
+    CR_SL_VV_HMESBL2_m900: [ ]
+    CR_SL_VV_HMESBL1_m900: [ ]
+    CR_SL_VV_HMESBH1_m900: [ ]
+    CR_SL_VV_HMESBH2_m900: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m900: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m900: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m900: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m900: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m900: [ ]
     CR_SL_WJets_HMESub_m900: [ ]
+    CR_SL_WJets_HMESBL2_m900: [ ]
+    CR_SL_WJets_HMESBL1_m900: [ ]
+    CR_SL_WJets_HMESBH1_m900: [ ]
+    CR_SL_WJets_HMESBH2_m900: [ ]
     other: [ 1.0, 23.5 ]
 
 TwoStageDNN_M1000_binary:
@@ -3503,17 +4462,77 @@ TwoStageDNN_M1000_binary:
     SR_SL_Fakeable_HMESBH2_m1000: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m1000: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m1000: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m1000: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m1000: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m1000: [ ]
     CR_SL_DY_HMESub_m1000: [ ]
+    CR_SL_DY_HMESBL2_m1000: [ ]
+    CR_SL_DY_HMESBL1_m1000: [ ]
+    CR_SL_DY_HMESBH1_m1000: [ ]
+    CR_SL_DY_HMESBH2_m1000: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m1000: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m1000: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m1000: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m1000: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m1000: [ ]
     CR_SL_H_HMESub_m1000: [ ]
+    CR_SL_H_HMESBL2_m1000: [ ]
+    CR_SL_H_HMESBL1_m1000: [ ]
+    CR_SL_H_HMESBH1_m1000: [ ]
+    CR_SL_H_HMESBH2_m1000: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m1000: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m1000: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m1000: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m1000: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m1000: [ ]
     CR_SL_ST_HMESub_m1000: [ ]
+    CR_SL_ST_HMESBL2_m1000: [ ]
+    CR_SL_ST_HMESBL1_m1000: [ ]
+    CR_SL_ST_HMESBH1_m1000: [ ]
+    CR_SL_ST_HMESBH2_m1000: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m1000: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m1000: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m1000: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m1000: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m1000: [ ]
     CR_SL_TT_HMESub_m1000: [ ]
+    CR_SL_TT_HMESBL2_m1000: [ ]
+    CR_SL_TT_HMESBL1_m1000: [ ]
+    CR_SL_TT_HMESBH1_m1000: [ ]
+    CR_SL_TT_HMESBH2_m1000: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m1000: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m1000: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m1000: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m1000: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m1000: [ ]
     CR_SL_VV_HMESub_m1000: [ ]
+    CR_SL_VV_HMESBL2_m1000: [ ]
+    CR_SL_VV_HMESBL1_m1000: [ ]
+    CR_SL_VV_HMESBH1_m1000: [ ]
+    CR_SL_VV_HMESBH2_m1000: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m1000: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m1000: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m1000: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m1000: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m1000: [ ]
     CR_SL_WJets_HMESub_m1000: [ ]
+    CR_SL_WJets_HMESBL2_m1000: [ ]
+    CR_SL_WJets_HMESBL1_m1000: [ ]
+    CR_SL_WJets_HMESBH1_m1000: [ ]
+    CR_SL_WJets_HMESBH2_m1000: [ ]
     other: [ 2.0, 23.5 ]
 
 TwoStageDNN_M1100_binary:
@@ -3555,17 +4574,77 @@ TwoStageDNN_M1100_binary:
     SR_SL_Fakeable_HMESBH2_m1100: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m1100: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m1100: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m1100: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m1100: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m1100: [ ]
     CR_SL_DY_HMESub_m1100: [ ]
+    CR_SL_DY_HMESBL2_m1100: [ ]
+    CR_SL_DY_HMESBL1_m1100: [ ]
+    CR_SL_DY_HMESBH1_m1100: [ ]
+    CR_SL_DY_HMESBH2_m1100: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m1100: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m1100: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m1100: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m1100: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m1100: [ ]
     CR_SL_H_HMESub_m1100: [ ]
+    CR_SL_H_HMESBL2_m1100: [ ]
+    CR_SL_H_HMESBL1_m1100: [ ]
+    CR_SL_H_HMESBH1_m1100: [ ]
+    CR_SL_H_HMESBH2_m1100: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m1100: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m1100: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m1100: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m1100: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m1100: [ ]
     CR_SL_ST_HMESub_m1100: [ ]
+    CR_SL_ST_HMESBL2_m1100: [ ]
+    CR_SL_ST_HMESBL1_m1100: [ ]
+    CR_SL_ST_HMESBH1_m1100: [ ]
+    CR_SL_ST_HMESBH2_m1100: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m1100: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m1100: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m1100: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m1100: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m1100: [ ]
     CR_SL_TT_HMESub_m1100: [ ]
+    CR_SL_TT_HMESBL2_m1100: [ ]
+    CR_SL_TT_HMESBL1_m1100: [ ]
+    CR_SL_TT_HMESBH1_m1100: [ ]
+    CR_SL_TT_HMESBH2_m1100: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m1100: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m1100: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m1100: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m1100: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m1100: [ ]
     CR_SL_VV_HMESub_m1100: [ ]
+    CR_SL_VV_HMESBL2_m1100: [ ]
+    CR_SL_VV_HMESBL1_m1100: [ ]
+    CR_SL_VV_HMESBH1_m1100: [ ]
+    CR_SL_VV_HMESBH2_m1100: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m1100: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m1100: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m1100: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m1100: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m1100: [ ]
     CR_SL_WJets_HMESub_m1100: [ ]
+    CR_SL_WJets_HMESBL2_m1100: [ ]
+    CR_SL_WJets_HMESBL1_m1100: [ ]
+    CR_SL_WJets_HMESBH1_m1100: [ ]
+    CR_SL_WJets_HMESBH2_m1100: [ ]
     other: [ 2.5, 23.5 ]
 
 TwoStageDNN_M1200_binary:
@@ -3607,17 +4686,77 @@ TwoStageDNN_M1200_binary:
     SR_SL_Fakeable_HMESBH2_m1200: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m1200: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m1200: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m1200: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m1200: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m1200: [ ]
     CR_SL_DY_HMESub_m1200: [ ]
+    CR_SL_DY_HMESBL2_m1200: [ ]
+    CR_SL_DY_HMESBL1_m1200: [ ]
+    CR_SL_DY_HMESBH1_m1200: [ ]
+    CR_SL_DY_HMESBH2_m1200: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m1200: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m1200: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m1200: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m1200: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m1200: [ ]
     CR_SL_H_HMESub_m1200: [ ]
+    CR_SL_H_HMESBL2_m1200: [ ]
+    CR_SL_H_HMESBL1_m1200: [ ]
+    CR_SL_H_HMESBH1_m1200: [ ]
+    CR_SL_H_HMESBH2_m1200: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m1200: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m1200: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m1200: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m1200: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m1200: [ ]
     CR_SL_ST_HMESub_m1200: [ ]
+    CR_SL_ST_HMESBL2_m1200: [ ]
+    CR_SL_ST_HMESBL1_m1200: [ ]
+    CR_SL_ST_HMESBH1_m1200: [ ]
+    CR_SL_ST_HMESBH2_m1200: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m1200: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m1200: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m1200: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m1200: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m1200: [ ]
     CR_SL_TT_HMESub_m1200: [ ]
+    CR_SL_TT_HMESBL2_m1200: [ ]
+    CR_SL_TT_HMESBL1_m1200: [ ]
+    CR_SL_TT_HMESBH1_m1200: [ ]
+    CR_SL_TT_HMESBH2_m1200: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m1200: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m1200: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m1200: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m1200: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m1200: [ ]
     CR_SL_VV_HMESub_m1200: [ ]
+    CR_SL_VV_HMESBL2_m1200: [ ]
+    CR_SL_VV_HMESBL1_m1200: [ ]
+    CR_SL_VV_HMESBH1_m1200: [ ]
+    CR_SL_VV_HMESBH2_m1200: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m1200: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m1200: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m1200: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m1200: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m1200: [ ]
     CR_SL_WJets_HMESub_m1200: [ ]
+    CR_SL_WJets_HMESBL2_m1200: [ ]
+    CR_SL_WJets_HMESBL1_m1200: [ ]
+    CR_SL_WJets_HMESBH1_m1200: [ ]
+    CR_SL_WJets_HMESBH2_m1200: [ ]
     other: [ 2.0, 23.5 ]
 
 TwoStageDNN_M1300_binary:
@@ -3659,17 +4798,77 @@ TwoStageDNN_M1300_binary:
     SR_SL_Fakeable_HMESBH2_m1300: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m1300: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m1300: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m1300: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m1300: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m1300: [ ]
     CR_SL_DY_HMESub_m1300: [ ]
+    CR_SL_DY_HMESBL2_m1300: [ ]
+    CR_SL_DY_HMESBL1_m1300: [ ]
+    CR_SL_DY_HMESBH1_m1300: [ ]
+    CR_SL_DY_HMESBH2_m1300: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m1300: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m1300: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m1300: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m1300: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m1300: [ ]
     CR_SL_H_HMESub_m1300: [ ]
+    CR_SL_H_HMESBL2_m1300: [ ]
+    CR_SL_H_HMESBL1_m1300: [ ]
+    CR_SL_H_HMESBH1_m1300: [ ]
+    CR_SL_H_HMESBH2_m1300: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m1300: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m1300: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m1300: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m1300: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m1300: [ ]
     CR_SL_ST_HMESub_m1300: [ ]
+    CR_SL_ST_HMESBL2_m1300: [ ]
+    CR_SL_ST_HMESBL1_m1300: [ ]
+    CR_SL_ST_HMESBH1_m1300: [ ]
+    CR_SL_ST_HMESBH2_m1300: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m1300: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m1300: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m1300: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m1300: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m1300: [ ]
     CR_SL_TT_HMESub_m1300: [ ]
+    CR_SL_TT_HMESBL2_m1300: [ ]
+    CR_SL_TT_HMESBL1_m1300: [ ]
+    CR_SL_TT_HMESBH1_m1300: [ ]
+    CR_SL_TT_HMESBH2_m1300: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m1300: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m1300: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m1300: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m1300: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m1300: [ ]
     CR_SL_VV_HMESub_m1300: [ ]
+    CR_SL_VV_HMESBL2_m1300: [ ]
+    CR_SL_VV_HMESBL1_m1300: [ ]
+    CR_SL_VV_HMESBH1_m1300: [ ]
+    CR_SL_VV_HMESBH2_m1300: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m1300: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m1300: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m1300: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m1300: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m1300: [ ]
     CR_SL_WJets_HMESub_m1300: [ ]
+    CR_SL_WJets_HMESBL2_m1300: [ ]
+    CR_SL_WJets_HMESBL1_m1300: [ ]
+    CR_SL_WJets_HMESBH1_m1300: [ ]
+    CR_SL_WJets_HMESBH2_m1300: [ ]
     other: [ 2.5, 23.5 ]
 
 TwoStageDNN_M1400_binary:
@@ -3711,17 +4910,77 @@ TwoStageDNN_M1400_binary:
     SR_SL_Fakeable_HMESBH2_m1400: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m1400: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m1400: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m1400: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m1400: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m1400: [ ]
     CR_SL_DY_HMESub_m1400: [ ]
+    CR_SL_DY_HMESBL2_m1400: [ ]
+    CR_SL_DY_HMESBL1_m1400: [ ]
+    CR_SL_DY_HMESBH1_m1400: [ ]
+    CR_SL_DY_HMESBH2_m1400: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m1400: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m1400: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m1400: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m1400: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m1400: [ ]
     CR_SL_H_HMESub_m1400: [ ]
+    CR_SL_H_HMESBL2_m1400: [ ]
+    CR_SL_H_HMESBL1_m1400: [ ]
+    CR_SL_H_HMESBH1_m1400: [ ]
+    CR_SL_H_HMESBH2_m1400: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m1400: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m1400: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m1400: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m1400: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m1400: [ ]
     CR_SL_ST_HMESub_m1400: [ ]
+    CR_SL_ST_HMESBL2_m1400: [ ]
+    CR_SL_ST_HMESBL1_m1400: [ ]
+    CR_SL_ST_HMESBH1_m1400: [ ]
+    CR_SL_ST_HMESBH2_m1400: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m1400: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m1400: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m1400: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m1400: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m1400: [ ]
     CR_SL_TT_HMESub_m1400: [ ]
+    CR_SL_TT_HMESBL2_m1400: [ ]
+    CR_SL_TT_HMESBL1_m1400: [ ]
+    CR_SL_TT_HMESBH1_m1400: [ ]
+    CR_SL_TT_HMESBH2_m1400: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m1400: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m1400: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m1400: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m1400: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m1400: [ ]
     CR_SL_VV_HMESub_m1400: [ ]
+    CR_SL_VV_HMESBL2_m1400: [ ]
+    CR_SL_VV_HMESBL1_m1400: [ ]
+    CR_SL_VV_HMESBH1_m1400: [ ]
+    CR_SL_VV_HMESBH2_m1400: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m1400: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m1400: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m1400: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m1400: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m1400: [ ]
     CR_SL_WJets_HMESub_m1400: [ ]
+    CR_SL_WJets_HMESBL2_m1400: [ ]
+    CR_SL_WJets_HMESBL1_m1400: [ ]
+    CR_SL_WJets_HMESBH1_m1400: [ ]
+    CR_SL_WJets_HMESBH2_m1400: [ ]
     other: [ 3.0, 23.5 ]
 
 TwoStageDNN_M1500_binary:
@@ -3763,17 +5022,77 @@ TwoStageDNN_M1500_binary:
     SR_SL_Fakeable_HMESBH2_m1500: [ ]
     SR_SL_Fakeable: [ ]
     CR_SL_DY: [ ]
+    CR_SL_DY_Fakeable: [ ]
+    CR_SL_DY_Fakeable_HMESub_m1500: [ ]
+    CR_SL_DY_Fakeable_HMESBL2_m1500: [ ]
+    CR_SL_DY_Fakeable_HMESBL1_m1500: [ ]
+    CR_SL_DY_Fakeable_HMESBH1_m1500: [ ]
+    CR_SL_DY_Fakeable_HMESBH2_m1500: [ ]
     CR_SL_DY_HMESub_m1500: [ ]
+    CR_SL_DY_HMESBL2_m1500: [ ]
+    CR_SL_DY_HMESBL1_m1500: [ ]
+    CR_SL_DY_HMESBH1_m1500: [ ]
+    CR_SL_DY_HMESBH2_m1500: [ ]
     CR_SL_H: [ ]
+    CR_SL_H_Fakeable: [ ]
+    CR_SL_H_Fakeable_HMESub_m1500: [ ]
+    CR_SL_H_Fakeable_HMESBL2_m1500: [ ]
+    CR_SL_H_Fakeable_HMESBL1_m1500: [ ]
+    CR_SL_H_Fakeable_HMESBH1_m1500: [ ]
+    CR_SL_H_Fakeable_HMESBH2_m1500: [ ]
     CR_SL_H_HMESub_m1500: [ ]
+    CR_SL_H_HMESBL2_m1500: [ ]
+    CR_SL_H_HMESBL1_m1500: [ ]
+    CR_SL_H_HMESBH1_m1500: [ ]
+    CR_SL_H_HMESBH2_m1500: [ ]
     CR_SL_ST: [ ]
+    CR_SL_ST_Fakeable: [ ]
+    CR_SL_ST_Fakeable_HMESub_m1500: [ ]
+    CR_SL_ST_Fakeable_HMESBL2_m1500: [ ]
+    CR_SL_ST_Fakeable_HMESBL1_m1500: [ ]
+    CR_SL_ST_Fakeable_HMESBH1_m1500: [ ]
+    CR_SL_ST_Fakeable_HMESBH2_m1500: [ ]
     CR_SL_ST_HMESub_m1500: [ ]
+    CR_SL_ST_HMESBL2_m1500: [ ]
+    CR_SL_ST_HMESBL1_m1500: [ ]
+    CR_SL_ST_HMESBH1_m1500: [ ]
+    CR_SL_ST_HMESBH2_m1500: [ ]
     CR_SL_TT: [ ]
+    CR_SL_TT_Fakeable: [ ]
+    CR_SL_TT_Fakeable_HMESub_m1500: [ ]
+    CR_SL_TT_Fakeable_HMESBL2_m1500: [ ]
+    CR_SL_TT_Fakeable_HMESBL1_m1500: [ ]
+    CR_SL_TT_Fakeable_HMESBH1_m1500: [ ]
+    CR_SL_TT_Fakeable_HMESBH2_m1500: [ ]
     CR_SL_TT_HMESub_m1500: [ ]
+    CR_SL_TT_HMESBL2_m1500: [ ]
+    CR_SL_TT_HMESBL1_m1500: [ ]
+    CR_SL_TT_HMESBH1_m1500: [ ]
+    CR_SL_TT_HMESBH2_m1500: [ ]
     CR_SL_VV: [ ]
+    CR_SL_VV_Fakeable: [ ]
+    CR_SL_VV_Fakeable_HMESub_m1500: [ ]
+    CR_SL_VV_Fakeable_HMESBL2_m1500: [ ]
+    CR_SL_VV_Fakeable_HMESBL1_m1500: [ ]
+    CR_SL_VV_Fakeable_HMESBH1_m1500: [ ]
+    CR_SL_VV_Fakeable_HMESBH2_m1500: [ ]
     CR_SL_VV_HMESub_m1500: [ ]
+    CR_SL_VV_HMESBL2_m1500: [ ]
+    CR_SL_VV_HMESBL1_m1500: [ ]
+    CR_SL_VV_HMESBH1_m1500: [ ]
+    CR_SL_VV_HMESBH2_m1500: [ ]
     CR_SL_WJets: [ ]
+    CR_SL_WJets_Fakeable: [ ]
+    CR_SL_WJets_Fakeable_HMESub_m1500: [ ]
+    CR_SL_WJets_Fakeable_HMESBL2_m1500: [ ]
+    CR_SL_WJets_Fakeable_HMESBL1_m1500: [ ]
+    CR_SL_WJets_Fakeable_HMESBH1_m1500: [ ]
+    CR_SL_WJets_Fakeable_HMESBH2_m1500: [ ]
     CR_SL_WJets_HMESub_m1500: [ ]
+    CR_SL_WJets_HMESBL2_m1500: [ ]
+    CR_SL_WJets_HMESBL1_m1500: [ ]
+    CR_SL_WJets_HMESBH1_m1500: [ ]
+    CR_SL_WJets_HMESBH2_m1500: [ ]
     other: [ 2.5, 23.5 ]
 
 TwoStageDNN_M1600_binary:
@@ -4481,11 +5800,11 @@ TwoStageDNN_VV:
   blind: True
 
 Pzeta:
-  x_bins: "50|-200:300"
+  x_bins: [ -200, -190, -180, -170, -160, -150, -140, -130, -120, -110, -100, -90, -80, -70, -60, -50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 350, 400, 500 ]
   x_title: "P_{#zeta} [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: False
-  divide_by_bin_width: False
+  divide_by_bin_width: True
 
 Pzeta_visible:
   x_bins: "40|0:400"
@@ -4544,8 +5863,8 @@ ll_dR_HWWFrame:
   divide_by_bin_width: False
 
 MX_reduced:
-  x_bins: "50|200:2200"
+  x_bins: [ 200, 240, 280, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760, 800, 840, 880, 920, 960, 1000, 1040, 1080, 1120, 1160, 1200, 1240, 1280, 1320, 1360, 1400, 1600, 2000 ]
   x_title: "Reduced m_{X} [GeV]"
-  y_title: Events
+  y_title: "Events / GeV"
   use_log_y: True
-  divide_by_bin_width: False
+  divide_by_bin_width: True
