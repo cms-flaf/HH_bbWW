@@ -27,7 +27,11 @@ SB_REGIONS = (
     "SR_SL",
     "SR_SL_Fakeable",
 )  # the fake-estimate regions: window and sidebands
-CR_REGIONS = tuple(f"CR_SL_{c}" for c in ("TT", "ST", "WJets", "DY", "H", "VV"))
+CR_REGIONS = tuple(
+    f"CR_SL_{c}{suffix}"
+    for suffix in ("", "_Fakeable")
+    for c in ("TT", "ST", "WJets", "DY", "H", "VV")
+)  # the control regions and their anti-isolated counterparts: window only
 WINDOW_REGIONS = SB_REGIONS + CR_REGIONS
 SB_LABELS = ("L2", "L1", "H1", "H2")
 # a sub-region name the datacard tools map to its base region (Analysis/EqualSignalBinning.py)
