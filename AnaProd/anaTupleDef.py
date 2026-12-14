@@ -119,7 +119,7 @@ FatJetObservables = [
     # "globalParT_massVis",
     "jetId",
     "lsf3",
-    "msoftdrop",
+    # The soft-drop mass is stored as SelectedFatJet_softDropMass (defineFatJetVariables), not the NanoAOD msoftdrop.
     # "muEF",
     "n2b1",
     "n3b1",
@@ -466,6 +466,13 @@ def defineFatJetVariables(dfw, isData):
             f"SelectedFatJet_{var}",
             f"Take(FatJet_{var}[FatJet_sel], SelectedFatJet_idxSorted)",
         )
+    # The soft-drop mass of this tree: the mass of the subjets with the current JEC and the JES/JER shift of
+    # the tree (FLAF SelectRecoP4, Corrections jet.py). The NanoAOD FatJet_msoftdrop is not stored: it carries
+    # the JEC of the MiniAOD step, 6-14% low for 2023 data NanoAODv12.
+    dfw.DefineAndAppend(
+        "SelectedFatJet_softDropMass",
+        "Take(FatJet_softDropMass[FatJet_sel], SelectedFatJet_idxSorted)",
+    )
     subjet_obs = list(SubJetObservables)
     if not isData:
         subjet_obs.extend(SubJetObservablesMC)
