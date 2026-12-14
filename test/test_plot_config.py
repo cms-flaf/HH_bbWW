@@ -8,7 +8,9 @@ want_data / want_signals / GroupProcesses (Common/PlotGroups.py), and checked ag
 plots must show:
 
 - the plot settings: signals normalised to the background (signal_plot_scale: bkg), and the
-  control regions exactly TT_CR and DY_CR -- a misspelt name is an error here, not a warning;
+  control regions exactly the dilepton TT_CR and DY_CR and the single-lepton CR_SL_TT,
+  CR_SL_ST, CR_SL_WJets, CR_SL_DY, CR_SL_H and CR_SL_VV -- a misspelt name is an error here,
+  not a warning;
 - no plot group raises (malformed group, background mixed with signal, ...);
 - every background lands in a plot group, the stack sums its inputs, and the groups are
   stacked in the intended order (STACK, from the bottom);
@@ -61,13 +63,23 @@ ERAS = [
 ]
 MODELS = ["Run3_Model", "Run3_Model_DYSplit"]
 SIGNAL_REGION = "SR"
-CONTROL_REGIONS = ["TT_CR", "DY_CR"]
+CONTROL_REGIONS = [
+    "TT_CR",
+    "DY_CR",
+    "CR_SL_TT",
+    "CR_SL_ST",
+    "CR_SL_WJets",
+    "CR_SL_DY",
+    "CR_SL_H",
+    "CR_SL_VV",
+]
 # the spin-0 samples summed into one X->HH entry per mass
 RADION = ("GluGluToRadion_bbWW_2L", "GluGluToRadion_bbWW_1L", "GluGluToRadion_bbTauTau")
 # the background groups from the bottom of the stack, per DY model
 STACK = {
     "Run3_Model": [
         "Diboson + Triboson",
+        "HH (SM)",
         "Single Higgs",
         "W#rightarrow#ell#nu + Jets",
         "DY",
@@ -76,6 +88,7 @@ STACK = {
     ],
     "Run3_Model_DYSplit": [
         "Diboson + Triboson",
+        "HH (SM)",
         "Single Higgs",
         "W#rightarrow#ell#nu + Jets",
         "DY m_{#ell#ell}#in[10,50] GeV",
@@ -208,7 +221,14 @@ class PlotConfig(unittest.TestCase):
                 hists = plotted_processes(setups, channel, region, crs)
                 grouped = GroupProcesses(hists, settings["plot_process_groups"])
                 backgrounds = [e for e in grouped.values() if e[3] == "backgrounds"]
-                self.assertEqual([e[1] for e in backgrounds], STACK[model])
+                # the nonresonant SM HH background has samples only up to Run3_2023BPix
+                has_hh = any(
+                    d.get("process_name") == "HH"
+                    for s in setups
+                    for d in s.datasets.values()
+                )
+                stack = [g for g in STACK[model] if has_hh or g != "HH (SM)"]
+                self.assertEqual([e[1] for e in backgrounds], stack)
                 self.assertEqual(
                     sum(e[0].value for e in backgrounds),
                     sum(e[0].value for e in hists.values() if e[3] == "backgrounds"),
