@@ -51,6 +51,8 @@ central_df_weights_computed = False
 # Stats of weight_base_top_ptUp_rel / SF(genTop_pt) over the central tree of the input file,
 # booked in its event loop and read by the shifted trees (see DefineTopPtFactor).
 top_pt_norm_stats = None
+# The normalisation is printed once per input file, not once per shifted tree.
+top_pt_norm_printed = False
 # Largest relative spread of that ratio accepted as one constant (float rounding is ~1e-7).
 top_pt_norm_tolerance = 1e-5
 
@@ -72,7 +74,9 @@ def DefineTopPtFactor(df, global_params, top_pt_col, *, is_central_tree):
     The central tree uses the stored column as it is and books the measurement of K. The
     shifted trees are defined after the central snapshot has run, so K is known by then.
     """
-    global top_pt_norm_stats
+    global top_pt_norm_stats, top_pt_norm_printed
+    import math
+
     from Corrections.top_pt import TopPtCorrProducer
 
     cfg = global_params.get("corrections", {}).get("top_pt")
@@ -93,24 +97,27 @@ def DefineTopPtFactor(df, global_params, top_pt_col, *, is_central_tree):
     # The producer's own expressions, defined here rather than through getWeight: getWeight
     # looks the top pT branch up in GetColumnNames(), which lists a column of the Central
     # friend only with its "Central." prefix, so in a shifted tree it would see no top pT
-    # branch and leave the reweighting at 1.
-    sf = producer.weight_branch
-    if not df.HasColumn(sf):
-        df = df.Define(producer.pt_branch, producer._pt_expr())
-        df = df.Define(producer.sf_branch, producer._sf_expr())
-        df = df.Define(sf, f"static_cast<float>({producer._reweight_expr()})")
+    # branch and leave the reweighting at 1. The helper columns get names of their own, so
+    # that a same-named column of the Central friend can never stand in for them.
+    producer.pt_branch = "top_pt_factor_pt"
+    producer.sf_branch = "top_pt_factor_sfs"
+    sf = "top_pt_factor_sf"
+    df = df.Define(producer.pt_branch, producer._pt_expr())
+    df = df.Define(producer.sf_branch, producer._sf_expr())
+    df = df.Define(sf, f"static_cast<float>({producer._reweight_expr()})")
     if is_central_tree:
         top_pt_norm_stats = (
             # Only rows with a stored value: placeholder rows (stored 0, #270) are in the
             # central event loop of the AnalysisCache stage, which reads the central tree
             # without the valid filter of the histTuple stage.
             df.Filter(
-                f"{sf} > 0 && {top_pt_col} != 0",
+                f"{sf} > 0 && {top_pt_col} > 0 && std::isfinite({top_pt_col})",
                 "top pT SF > 0 and stored top pT weight, for the top pT normalisation",
             )
             .Define("top_pt_norm_ratio", f"static_cast<double>({top_pt_col}) / {sf}")
             .Stats("top_pt_norm_ratio")
         )
+        top_pt_norm_printed = False
         return df.Define("top_pt_factor", f"static_cast<float>({top_pt_col})")
     if top_pt_norm_stats is None:
         raise RuntimeError(
@@ -131,16 +138,20 @@ def DefineTopPtFactor(df, global_params, top_pt_col, *, is_central_tree):
             ' with a top pT SF passed the selection")',
         )
     norm = stats.GetMean()
-    spread = (stats.GetMax() - stats.GetMin()) / norm
-    if spread > top_pt_norm_tolerance:
+    spread = (stats.GetMax() - stats.GetMin()) / norm if norm > 0 else math.nan
+    # written so that a NaN fails it
+    if not (norm > 0 and math.isfinite(norm) and spread <= top_pt_norm_tolerance):
         raise RuntimeError(
             f"{top_pt_col} / SF({producer.branch}) is not one constant in the central tree"
             f" (min {stats.GetMin()}, max {stats.GetMax()}). Is the file a single dataset,"
             " and is corrections.top_pt the configuration the anaTuples were made with?"
         )
-    print(
-        f"Top pT normalisation from the central tree: {norm:.9f} (spread {spread:.1e})"
-    )
+    if not top_pt_norm_printed:
+        print(
+            f"Top pT normalisation from the central tree: {norm:.9f}"
+            f" (spread {spread:.1e})"
+        )
+        top_pt_norm_printed = True
     return df.Define(
         "top_pt_factor",
         f"{top_pt_col} != 0 ? static_cast<float>({top_pt_col})"

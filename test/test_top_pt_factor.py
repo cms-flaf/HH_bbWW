@@ -47,12 +47,16 @@ def top_pt_sf(pts):
     return math.prod(sfs) ** (1.0 / len(sfs))
 
 
-def write_tree(file_name, tree_name, rows, mode, with_top_pt_col):
-    """rows: (genTop_pt, valid, weight_base_top_ptUp_rel) per event."""
+def write_tree(file_name, tree_name, rows, mode, with_top_pt_col, extra=()):
+    """rows: (genTop_pt, valid, weight_base_top_ptUp_rel) per event; extra: (name, expr)."""
     df = ROOT.RDataFrame(len(rows))
     pts = "{" + ",".join("{%sf, %sf}" % pt for pt, _, _ in rows) + "}"
     valid = "{" + ",".join("true" if v else "false" for _, v, _ in rows) + "}"
-    rel = "{" + ",".join(f"{r!r}f" for _, _, r in rows) + "}"
+    rel = (
+        "{"
+        + ",".join('std::nanf("")' if math.isnan(r) else f"{r!r}f" for _, _, r in rows)
+        + "}"
+    )
     df = (
         df.Define(
             "genTop_pt",
@@ -66,10 +70,14 @@ def write_tree(file_name, tree_name, rows, mode, with_top_pt_col):
         )
         .Define("weight_base", "1.f")
     )
+    for name, expr in extra:
+        df = df.Define(name, expr)
     opts = ROOT.RDF.RSnapshotOptions()
     opts.fMode = mode
-    columns = ["genTop_pt", "valid", "weight_base"] + (
-        [TOP_PT_COL] if with_top_pt_col else []
+    columns = (
+        ["genTop_pt", "valid", "weight_base"]
+        + ([TOP_PT_COL] if with_top_pt_col else [])
+        + [name for name, _ in extra]
     )
     df.Snapshot(tree_name, file_name, columns, opts)
 
@@ -92,7 +100,7 @@ class TopPtFactorTest(unittest.TestCase):
             f.Close()
         self.tmp.cleanup()
 
-    def make_file(self, norms):
+    def make_file(self, norms, central_extra=()):
         # the central tree: the SF times K on valid rows, 0 on the placeholder row
         central = [
             (pt, c, top_pt_sf(pt) * norm if c else 0.0)
@@ -100,7 +108,7 @@ class TopPtFactorTest(unittest.TestCase):
         ]
         # the shifted tree stores no top pT weight: it is read from the central friend
         shifted = [(pt, s, 0.0) for pt, _, s in EVENTS]
-        write_tree(self.file_name, "Events", central, "RECREATE", True)
+        write_tree(self.file_name, "Events", central, "RECREATE", True, central_extra)
         write_tree(self.file_name, "Events__JES_Total__Up", shifted, "UPDATE", False)
 
     def central_df(self, selection="true", valid_only=True):
@@ -161,6 +169,33 @@ class TopPtFactorTest(unittest.TestCase):
         for (pt, central_valid, _), factor in zip(shift_selected, factors):
             if not central_valid:
                 self.assertAlmostEqual(factor, top_pt_sf(pt) * NORM, places=6)
+
+    def check_shift_only_rows(self):
+        df = self.shifted_df()
+        factors = list(df.Take["float"]("top_pt_factor").GetValue())
+        shift_selected = [e for e in EVENTS if e[2]]
+        for (pt, central_valid, _), factor in zip(shift_selected, factors):
+            if not central_valid:
+                self.assertAlmostEqual(factor, top_pt_sf(pt) * NORM, places=6)
+
+    def test_non_finite_and_negative_values_do_not_enter_the_normalisation(self):
+        self.make_file([NORM, math.nan, -0.5, NORM])
+        self.central_df().Count().GetValue()
+        self.check_shift_only_rows()
+
+    def test_only_negative_values_leave_the_normalisation_unknown(self):
+        self.make_file([-NORM] * len(EVENTS))
+        self.central_df().Count().GetValue()
+        df = self.shifted_df()
+        with self.assertRaises(Exception):
+            df.Take["float"]("top_pt_factor").GetValue()
+
+    def test_central_column_does_not_shadow_the_sf(self):
+        # a top pT SF column stored in the central tree, 0 on the placeholder row, must not
+        # stand in for the SF the shifted tree computes from genTop_pt
+        self.make_file([NORM] * len(EVENTS), central_extra=[("top_pt_reweight", "0.f")])
+        self.central_df().Count().GetValue()
+        self.check_shift_only_rows()
 
     def test_normalisation_must_be_one_constant(self):
         self.make_file([NORM, NORM, 0.9, NORM])
