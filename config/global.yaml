@@ -132,6 +132,9 @@ corrections: &corrections_default
     stages: [ AnaTuple, AnaTupleMerge ]
     branch: PSWeight
   base: { stage: AnaTupleMerge }
+  # MET unclustered-energy uncertainty (#221), MC only: one more pair of shifted trees,
+  # UnclusteredEnergy, from the NanoAOD PuppiMET_{pt,phi}Unclustered{Up,Down}.
+  metUnclustered: { stage: AnaTuple }
   JEC: { stage: AnaTuple }
   JER:
     stage: AnaTuple

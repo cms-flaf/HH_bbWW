@@ -45,6 +45,8 @@ norm:
     name: pdf_shape_{process}_{}
 
 shape:
+  UnclusteredEnergy:
+    name: CMS_scale_met_unclustered_{}
   JER:
     name: CMS_res_j_{}
   JES_Total:
