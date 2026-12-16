@@ -122,7 +122,7 @@ anaTuple:
 # Every shape source is computed at AnalysisCache and HistTuple from the central tree, with the
 # standard variation interface: the anaTuple stores the central tree only.
 kinematic_variations:
-  compute: [ Central, JER, JES_Total, EleES, EleSmear, ScaRe ]
+  compute: [ Central, JER, JES_Total, EleES, EleSmear, ScaRe, UnclusteredEnergy, JMS, JMR ]
   store: consumed
 
 # Anchored: Run3_2024 and later inherit this block with `<<: *corrections_default` and override
@@ -167,10 +167,29 @@ corrections: &corrections_default
     stages: [ AnaTuple, AnaTupleMerge ]
     branch: PSWeight
   base: { stage: AnaTupleMerge }
+  # MET unclustered-energy uncertainty (#221), MC only: UnclusteredEnergy, from the NanoAOD
+  # PuppiMET_{pt,phi}Unclustered{Up,Down}.
+  metUnclustered: { stages: [ AnaTuple, AnalysisCache, HistTuple ] }
   JEC: { stages: [ AnaTuple, AnalysisCache, HistTuple ] }
   JER:
     stages: [ AnaTuple, AnalysisCache, HistTuple ]
     apply_jet_horns_fix: true
+  # AK8 jet mass scale/resolution on the DNN-regressed (ParticleNet) mass, MC only: JMAR
+  # recommendation for DNN-regressed masses, no central correction, 2% JMS and 3% JMR.
+  # JMR = hybrid smearing as for JER, around the regression target (gen top/H/W/Z mass, else
+  # gen soft-drop mass): matched jets scaled up and down, others smeared up only. Mass only,
+  # pt/eta/phi kept. Corrections/fatjet_mass.py.
+  fatjet_mass:
+    stages: [ AnaTuple, AnalysisCache, HistTuple ]
+    jms: 0.02
+    jmr: 0.03
+    # relative core resolution of the regressed mass (Run3_2022 NanoAOD v12, 2026-12-10):
+    # resonant from Radion M600/M1500 H jets and TT top jets, genjet from TT (1l, 2l)
+    resolution:
+      pt_edges: [ 200, 300, 400, 600 ]
+      resonant: [ 0.15, 0.11, 0.10, 0.075 ]
+      genjet: [ 0.14, 0.13, 0.11, 0.09 ]
+      min_ref_mass: 10
   btag:
     normCacheProducer: BtagShape
     # Not at AnaTuple: the jets are selected downstream, where the WP ID branches are defined.

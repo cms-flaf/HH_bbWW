@@ -126,7 +126,7 @@ FatJetObservables = [
     # "globalParT_massVis",
     "jetId",
     "lsf3",
-    "msoftdrop",
+    # The soft-drop mass is stored as SelectedFatJet_softDropMass (defineFatJetVariables), not the NanoAOD msoftdrop.
     # "muEF",
     "n2b1",
     "n3b1",
@@ -653,6 +653,13 @@ def defineFatJetVariables(dfw, isData):
             f"SelectedFatJet_{var}",
             f"Take(FatJet_{var}[FatJet_sel], SelectedFatJet_idxSorted)",
         )
+    # The soft-drop mass of this tree: the mass of the subjets with the current JEC and the JES/JER shift of
+    # the tree (FLAF SelectRecoP4, Corrections jet.py). The NanoAOD FatJet_msoftdrop is not stored: it carries
+    # the JEC of the MiniAOD step, 6-14% low for 2023 data NanoAODv12.
+    dfw.DefineAndAppend(
+        "SelectedFatJet_softDropMass",
+        "Take(FatJet_softDropMass[FatJet_sel], SelectedFatJet_idxSorted)",
+    )
     subjet_obs = list(SubJetObservables)
     if not isData:
         subjet_obs.extend(SubJetObservablesMC)
@@ -892,8 +899,24 @@ def hasGenHVV(setup, dataset_name):
     return original in signals_with_hvv
 
 
+def check_every_source_computed(setup):
+    """The anaTuple stores the NanoAOD inputs, not shifted objects, so a shape source that is not
+    computed downstream would get a tree without its shift."""
+    variations = KinematicVariations.KinematicVariations(
+        setup.global_params, setup.weights_config
+    )
+    sources = ["Central"] + variations.consumed
+    not_computed = [s for s in sources if not variations.is_computed(s)]
+    if not_computed:
+        raise RuntimeError(
+            f"The shape sources {not_computed} are not in kinematic_variations.compute: the "
+            "anaTuple stores the NanoAOD inputs, so every source is computed downstream."
+        )
+
+
 def Initialize(setup, dataset_name):
     global current_dataset
+    check_every_source_computed(setup)
     current_dataset = dataset_name
     # Raises for a signal in neither set before the production, not later at HistTuple.
     hasGenHVV(setup, dataset_name)
