@@ -2,9 +2,8 @@ name: Unit Tests
 
 on:
   pull_request:
-    branches: [ "main", "v_next" ]
   push:
-    branches: [ "main", "v_next" ]
+    branches-ignore: [ "gh-pages" ]
 
 permissions:
   contents: read
