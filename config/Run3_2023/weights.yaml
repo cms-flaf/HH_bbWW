@@ -109,10 +109,17 @@ norm:
     name: pdf_shape_{process}_{}
 
 shape:
+  UnclusteredEnergy:
+    name: CMS_scale_met_unclustered_2023_{}
   JER:
     name: CMS_res_j_2023_{}
   JES_Total:
     name: CMS_scale_j_2023_{}
+  # AK8 jet mass scale/resolution: one nuisance for all eras (flat JMAR recommendation)
+  JMS:
+    name: CMS_jms_pnet_{}
+  JMR:
+    name: CMS_jmr_pnet_{}
   EleES:
     name: CMS_scale_e_2023_{}
   EleSmear:

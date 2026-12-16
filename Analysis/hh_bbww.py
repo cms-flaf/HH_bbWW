@@ -707,13 +707,26 @@ def defineJetSelections(df, isData, era="Run3_2023BPix"):
         fatjet_vars = fatjet_vars + fatjet_mc_vars
         jet_vars = jet_vars + jet_mc_vars
     existing_cols = {str(c) for c in df.GetColumnNames()}
+    # The soft-drop mass is the corrected one, SelectedFatJet_softDropMass: the mass of the subjets with the
+    # current JEC, shifted with JES/JER in each tree (Corrections jet.py). The NanoAOD FatJet_msoftdrop is not
+    # stored. The derived variables keep the name msoftdrop (fatbjet_msoftdrop, fatwjet_msoftdrop: DNN inputs).
+    if "SelectedFatJet_softDropMass" not in existing_cols:
+        raise RuntimeError(
+            "SelectedFatJet_softDropMass is missing: these anaTuples predate the corrected soft-drop mass"
+            " (cms-flaf/Corrections#160); produce new anaTuples"
+        )
+    fatjet_columns = {"msoftdrop": "SelectedFatJet_softDropMass"}
+
+    def fatjet_column(var):
+        return fatjet_columns.get(var, f"SelectedFatJet_{var}")
+
     jet_vars = [v for v in jet_vars if v == "p4" or f"centralJet_{v}" in existing_cols]
     fatjet_vars = [
-        v for v in fatjet_vars if v == "p4" or f"SelectedFatJet_{v}" in existing_cols
+        v for v in fatjet_vars if v == "p4" or fatjet_column(v) in existing_cols
     ]
 
     # First step is to decide Hbb boosted
-    # Take FatJets, mask by BTag and msoftdrop, sort by BTag Score
+    # Take FatJets, mask by BTag and soft-drop mass, sort by BTag Score
     # If one exists, category is Hbb_Boosted
 
     df = df.Define(
@@ -728,7 +741,7 @@ def defineJetSelections(df, isData, era="Run3_2023BPix"):
     for var in fatjet_vars:
         df = df.Define(
             f"LeadFatJet_{var}",
-            f"Take(SelectedFatJet_{var}[LeadFatJet_Sel], LeadFatJet_idxSorted)",
+            f"Take({fatjet_column(var)}[LeadFatJet_Sel], LeadFatJet_idxSorted)",
         )
     df = df.Define("Nleadfatjets", "LeadFatJet_pt.size()")
     df = df.Define("leadfatjet_isValid", "(Nleadfatjets > 0)")
@@ -740,7 +753,7 @@ def defineJetSelections(df, isData, era="Run3_2023BPix"):
 
     df = df.Define(
         "FatBJet_Sel",
-        f"SelectedFatJet_pt > {FATJET_PT_MIN} && SelectedFatJet_particleNetWithMass_HbbvsQCD > 0.92 && SelectedFatJet_msoftdrop > 30",
+        f"SelectedFatJet_pt > {FATJET_PT_MIN} && SelectedFatJet_particleNetWithMass_HbbvsQCD > 0.92 && SelectedFatJet_softDropMass > 30",
     )
     df = df.Define("FatBJet_idx", "CreateIndexes(Sum(FatBJet_Sel))")
     df = df.Define(
@@ -750,7 +763,7 @@ def defineJetSelections(df, isData, era="Run3_2023BPix"):
     for var in fatjet_vars:
         df = df.Define(
             f"FatBJet_{var}",
-            f"Take(SelectedFatJet_{var}[FatBJet_Sel], FatBJet_idxSorted)",
+            f"Take({fatjet_column(var)}[FatBJet_Sel], FatBJet_idxSorted)",
         )
 
     # Do not need a selection, we should just take the top 2 score Jets whether they pass the cut
@@ -848,7 +861,7 @@ def defineJetSelections(df, isData, era="Run3_2023BPix"):
     df = df.Define("Nfatjets", "SelectedFatJet_pt.size()")
     df = df.Define(
         "hadWcand_FatJet",
-        f"SelectedFatJet_pt > {FATJET_PT_MIN} && SelectedFatJet_msoftdrop > 20.0 && SelectedFatJet_particleNetWithMass_WvsQCD > 0.1",
+        f"SelectedFatJet_pt > {FATJET_PT_MIN} && SelectedFatJet_softDropMass > 20.0 && SelectedFatJet_particleNetWithMass_WvsQCD > 0.1",
     )
     # Create a mask removing FatJets that are chosen as the FatBJet
     df = df.Define(
@@ -877,7 +890,7 @@ def defineJetSelections(df, isData, era="Run3_2023BPix"):
     for var in fatjet_vars:
         df = df.Define(
             f"FatWJet_{var}",
-            f"Take(SelectedFatJet_{var}[FatWJet_Sel], FatWJet_idxSorted)",
+            f"Take({fatjet_column(var)}[FatWJet_Sel], FatWJet_idxSorted)",
         )
 
     df = df.Define("Nfatwjets", "FatWJet_pt.size()")
