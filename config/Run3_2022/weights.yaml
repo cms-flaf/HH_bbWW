@@ -109,6 +109,8 @@ norm:
     name: pdf_shape_{process}_{}
 
 shape:
+  UnclusteredEnergy:
+    name: CMS_scale_met_unclustered_2022_{}
   JER:
     name: CMS_res_j_2022_{}
   JES_Total:
@@ -119,5 +121,3 @@ shape:
     name: CMS_res_e_2022_{}
   ScaRe:
     name: CMS_ScaRe_mu_2022_{}
-  UnclusteredEnergy:
-    name: CMS_scale_met_unclustered_2022_{}
